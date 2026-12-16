@@ -1,0 +1,15 @@
+.git
+.github
+.vscode
+.idea
+node_modules
+dist
+build
+.angular
+.dart_tool
+target
+logs
+*.log
+.env
+.env.*
+docs

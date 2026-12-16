@@ -1,0 +1,49 @@
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+*.swp
+
+# --- Node / Angular ---
+node_modules/
+dist/
+coverage/
+.angular/
+npm-debug.log*
+yarn-error.log*
+
+# --- Flutter / Dart ---
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+*.g.dart
+
+# --- Java / Maven ---
+target/
+*.class
+*.jar
+!*.mvn/wrapper/maven-wrapper.jar
+.mvn/timing.properties
+
+# --- Terraform ---
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfplan
+
+# --- Environment / secrets ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- Logs ---
+logs/
+*.log
