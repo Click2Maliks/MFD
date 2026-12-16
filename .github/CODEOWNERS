@@ -1,0 +1,18 @@
+# Default owner for everything in the repository.
+* @Click2Maliks
+
+# Web workspace (adjust teams as they are onboarded)
+/apps/web @Click2Maliks
+
+# Mobile app
+/apps/mobile @Click2Maliks
+
+# Backend services
+/backend @Click2Maliks
+
+# Exchange / RTA / payment integrations
+/integrations @Click2Maliks
+
+# Infrastructure and CI
+/infrastructure @Click2Maliks
+/.github @Click2Maliks
