@@ -1,0 +1,221 @@
+@if (fund(); as f) {
+  <section class="page-head">
+    <div class="container">
+      <div class="fund-card__badges">
+        <shared-ui-badge tone="deep">{{ f.category }}</shared-ui-badge>
+        <shared-ui-badge [tone]="riskTone()">{{ f.risk }}</shared-ui-badge>
+      </div>
+      <h1>{{ f.name }}</h1>
+      <p>
+        {{ f.amc }} &middot; Managed by {{ f.fundManager }} &middot; Inception {{ f.inception }}
+      </p>
+      <p class="small">{{ stars() }}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="metrics-row">
+        <div class="metric">
+          <div class="metric__value">{{ fmt.nav(f.nav) }}</div>
+          <div class="metric__label">NAV on {{ f.navDate }}</div>
+        </div>
+        <div class="metric">
+          <div
+            class="metric__value"
+            [class.up]="f.navChangePercent >= 0"
+            [class.down]="f.navChangePercent < 0"
+          >
+            {{ f.navChangePercent >= 0 ? '+' : '' }}{{ f.navChangePercent }}%
+          </div>
+          <div class="metric__label">1-day change</div>
+        </div>
+        <div class="metric">
+          <div class="metric__value">{{ f.returns.y1 }}%</div>
+          <div class="metric__label">1Y return</div>
+        </div>
+        <div class="metric">
+          <div class="metric__value">{{ f.returns.y3 }}%</div>
+          <div class="metric__label">3Y p.a.</div>
+        </div>
+        <div class="metric">
+          <div class="metric__value">{{ f.returns.y5 }}%</div>
+          <div class="metric__label">5Y p.a.</div>
+        </div>
+        <div class="metric">
+          <div class="metric__value">{{ fmt.cr(f.aumCr) }}</div>
+          <div class="metric__label">AUM</div>
+        </div>
+      </div>
+
+      <div class="grid-2 mt-lg">
+        <div class="card card--pad">
+          <h3>NAV trend &middot; last 90 days</h3>
+          <svg
+            class="spark"
+            viewBox="0 0 640 180"
+            preserveAspectRatio="none"
+            role="img"
+            aria-label="NAV trend, last 90 days"
+          >
+            <polygon class="spark__area" [attr.points]="spark().area"></polygon>
+            <polyline class="spark__line" [attr.points]="spark().line"></polyline>
+          </svg>
+          <table class="data-table mt-lg">
+            <thead>
+              <tr>
+                <th>Period</th>
+                <th>Fund</th>
+                <th>Category avg</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1 year</td>
+                <td class="up">{{ f.returns.y1 }}%</td>
+                <td class="muted">{{ f.benchmarkReturns.y1 }}%</td>
+              </tr>
+              <tr>
+                <td>3 years</td>
+                <td class="up">{{ f.returns.y3 }}%</td>
+                <td class="muted">{{ f.benchmarkReturns.y3 }}%</td>
+              </tr>
+              <tr>
+                <td>5 years</td>
+                <td class="up">{{ f.returns.y5 }}%</td>
+                <td class="muted">{{ f.benchmarkReturns.y5 }}%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div>
+          <div class="card card--pad">
+            <h3>Fund facts</h3>
+            <table class="data-table">
+              <tbody>
+                <tr>
+                  <td>Fund manager</td>
+                  <td>{{ f.fundManager }}</td>
+                </tr>
+                <tr>
+                  <td>Inception</td>
+                  <td>{{ f.inception }}</td>
+                </tr>
+                <tr>
+                  <td>Riskometer</td>
+                  <td><shared-ui-badge [tone]="riskTone()">{{ f.risk }}</shared-ui-badge></td>
+                </tr>
+                <tr>
+                  <td>Expense ratio</td>
+                  <td>{{ f.expenseRatio }}%</td>
+                </tr>
+                <tr>
+                  <td>Minimum SIP</td>
+                  <td>{{ fmt.inr(f.minSip) }}</td>
+                </tr>
+                <tr>
+                  <td>Rating</td>
+                  <td>{{ stars() }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          @if (f.holdings; as holdings) {
+            <div class="card card--pad mt-lg">
+              <h3>Top holdings</h3>
+              @for (holding of holdings; track holding.name) {
+                <div class="holding-row">
+                  <span class="holding-row__name">{{ holding.name }}</span>
+                  <span class="holding-row__weight">{{ holding.weightPercent }}%</span>
+                  <span class="holding-row__sector">{{ holding.sector }}</span>
+                  <div class="meter">
+                    <div class="meter__fill" [style.width.%]="holding.weightPercent"></div>
+                  </div>
+                </div>
+              }
+              <p class="small muted">Indicative holdings; weights re-balance with the portfolio.</p>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="card card--pad mt-lg">
+        <div class="calc-grid">
+          <div>
+            <h3>What could a SIP in this fund become?</h3>
+            <div class="range-row">
+              <div class="range-row__head">
+                <span class="label">Monthly investment</span>
+                <span class="range-row__value">{{ fmt.inr(sipAmount()) }}</span>
+              </div>
+              <input
+                class="range"
+                type="range"
+                min="500"
+                max="100000"
+                step="500"
+                [value]="sipAmount()"
+                (input)="onSipAmount($event)"
+                aria-label="Monthly investment"
+              />
+            </div>
+            <div class="range-row">
+              <div class="range-row__head">
+                <span class="label">Investment period</span>
+                <span class="range-row__value">{{ sipYears() }} {{ sipYears() === 1 ? 'year' : 'years' }}</span>
+              </div>
+              <input
+                class="range"
+                type="range"
+                min="1"
+                max="25"
+                step="1"
+                [value]="sipYears()"
+                (input)="onSipYears($event)"
+                aria-label="Investment period in years"
+              />
+            </div>
+            <p class="disclaimer">
+              Assumes {{ sipRate() }}% p.a. (this fund's 3Y trailing return, floored at 6%).
+              Illustration only - returns are not guaranteed.
+            </p>
+          </div>
+
+          @if (sipIllustration(); as r) {
+            <div>
+              <div class="result-cards">
+                <div class="result-card">
+                  <div class="result-card__value">{{ fmt.inr(r.invested) }}</div>
+                  <div class="result-card__label">You invest</div>
+                </div>
+                <div class="result-card">
+                  <div class="result-card__value">{{ fmt.inr(r.gain) }}</div>
+                  <div class="result-card__label">Est. gains</div>
+                </div>
+                <div class="result-card result-card--accent">
+                  <div class="result-card__value">{{ fmt.inr(r.total) }}</div>
+                  <div class="result-card__label">Projected value</div>
+                </div>
+              </div>
+              <a class="btn btn--primary" routerLink="/signin">Start a SIP in this fund</a>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+} @else {
+  <section class="section">
+    <div class="container">
+      <div class="empty-state">
+        <h3>Fund not found</h3>
+        <p class="muted">
+          The scheme code <strong>{{ code() }}</strong> is not on the platform.
+        </p>
+        <a class="btn btn--primary mt-lg" routerLink="/funds">Browse all funds</a>
+      </div>
+    </div>
+  </section>
+}

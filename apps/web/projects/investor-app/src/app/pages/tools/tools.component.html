@@ -1,0 +1,128 @@
+<section class="page-head">
+  <div class="container">
+    <h1>Calculators</h1>
+    <p>
+      Plan before you invest. Model a SIP or a one-time lumpsum, then take the numbers into your
+      goal conversation.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="tool-tabs" role="tablist">
+      <button
+        type="button"
+        class="tool-tab"
+        role="tab"
+        [class.tool-tab--active]="mode() === 'sip'"
+        [attr.aria-selected]="mode() === 'sip'"
+        (click)="setMode('sip')"
+      >
+        SIP
+      </button>
+      <button
+        type="button"
+        class="tool-tab"
+        role="tab"
+        [class.tool-tab--active]="mode() === 'lumpsum'"
+        [attr.aria-selected]="mode() === 'lumpsum'"
+        (click)="setMode('lumpsum')"
+      >
+        Lumpsum
+      </button>
+    </div>
+
+    <div class="calc-grid">
+      <div class="card card--pad">
+        <div class="range-row">
+          <div class="range-row__head">
+            <span class="label">{{ mode() === 'sip' ? 'Monthly investment' : 'One-time investment' }}</span>
+            <span class="range-row__value">{{ fmt.inr(amount()) }}</span>
+          </div>
+          <input
+            class="range"
+            type="range"
+            [min]="mode() === 'sip' ? SIP_AMOUNT_BOUNDS.min : LUMPSUM_AMOUNT_BOUNDS.min"
+            [max]="mode() === 'sip' ? SIP_AMOUNT_BOUNDS.max : LUMPSUM_AMOUNT_BOUNDS.max"
+            [step]="mode() === 'sip' ? SIP_AMOUNT_BOUNDS.step : LUMPSUM_AMOUNT_BOUNDS.step"
+            [value]="amount()"
+            (input)="onAmount($event)"
+            aria-label="Investment amount"
+          />
+        </div>
+        <div class="range-row">
+          <div class="range-row__head">
+            <span class="label">Investment period</span>
+            <span class="range-row__value">{{ years() }} {{ years() === 1 ? 'year' : 'years' }}</span>
+          </div>
+          <input
+            class="range"
+            type="range"
+            min="1"
+            max="30"
+            step="1"
+            [value]="years()"
+            (input)="onYears($event)"
+            aria-label="Investment period in years"
+          />
+        </div>
+        <div class="range-row">
+          <div class="range-row__head">
+            <span class="label">Expected return</span>
+            <span class="range-row__value">{{ rate() }}% p.a.</span>
+          </div>
+          <input
+            class="range"
+            type="range"
+            min="6"
+            max="18"
+            step="0.5"
+            [value]="rate()"
+            (input)="onRate($event)"
+            aria-label="Expected annual return"
+          />
+        </div>
+        <p class="disclaimer">
+          Illustration at a constant assumed return. Mutual fund returns are market-linked and not
+          guaranteed.
+        </p>
+      </div>
+
+      <div>
+        <div class="result-cards">
+          <div class="result-card">
+            <div class="result-card__value">{{ fmt.inr(result().invested) }}</div>
+            <div class="result-card__label">{{ mode() === 'sip' ? 'Total invested' : 'Principal' }}</div>
+          </div>
+          <div class="result-card">
+            <div class="result-card__value">{{ fmt.inr(result().gain) }}</div>
+            <div class="result-card__label">Estimated gains</div>
+          </div>
+          <div class="result-card result-card--accent">
+            <div class="result-card__value">{{ fmt.inr(result().total) }}</div>
+            <div class="result-card__label">Projected value</div>
+          </div>
+        </div>
+
+        <div class="card card--pad">
+          <div class="viz">
+            <div class="viz__row">
+              <span class="small muted">Invested {{ investedShare() }}%</span>
+              <div class="viz__bar-track">
+                <div class="viz__bar viz__bar--invested" [style.width.%]="investedShare()"></div>
+              </div>
+            </div>
+            <div class="viz__row">
+              <span class="small muted">Growth {{ gainShare() }}%</span>
+              <div class="viz__bar-track">
+                <div class="viz__bar viz__bar--gain" [style.width.%]="gainShare()"></div>
+              </div>
+            </div>
+          </div>
+          <a class="btn btn--primary" routerLink="/funds">Pick funds for this plan</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

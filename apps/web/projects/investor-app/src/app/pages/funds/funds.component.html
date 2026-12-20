@@ -1,0 +1,62 @@
+<section class="page-head">
+  <div class="container">
+    <h1>Explore funds</h1>
+    <p>
+      Curated schemes across equity, hybrid and debt - screened by our research desk so you can
+      start from a shortlist, not a 2,500-fund universe.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="toolbar">
+      <div class="toolbar__search field">
+        <label class="label" for="fund-search">Search</label>
+        <input
+          id="fund-search"
+          class="input"
+          type="search"
+          placeholder="Search by fund or AMC"
+          [value]="query()"
+          (input)="onQuery($event)"
+        />
+      </div>
+      <div class="toolbar__sort field">
+        <label class="label" for="fund-sort">Sort by</label>
+        <select id="fund-sort" class="select" (change)="onSort($event)">
+          <option value="r3">Top 3Y returns</option>
+          <option value="r1">Top 1Y returns</option>
+          <option value="r5">Top 5Y returns</option>
+          <option value="aum">Largest AUM</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="chips">
+      @for (filter of categoryFilters; track filter) {
+        <button
+          type="button"
+          class="chip"
+          [class.chip--active]="category() === filter"
+          (click)="setCategory(filter)"
+        >
+          {{ filter }}
+        </button>
+      }
+    </div>
+
+    @if (filtered().length === 0) {
+      <div class="empty-state">
+        <h3>No funds match your filters</h3>
+        <p class="muted">Try a different category or clear the search box.</p>
+      </div>
+    } @else {
+      <div class="grid-3 mt-lg">
+        @for (fund of filtered(); track fund.code) {
+          <shared-ui-fund-card [fund]="fund" />
+        }
+      </div>
+    }
+  </div>
+</section>
