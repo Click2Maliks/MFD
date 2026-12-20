@@ -18,7 +18,7 @@
             "polyfills": ["zone.js"],
             "tsConfig": "projects/investor-app/tsconfig.app.json",
             "assets": [],
-            "styles": [],
+            "styles": ["projects/investor-app/src/styles/styles.scss"],
             "scripts": []
           },
           "configurations": {

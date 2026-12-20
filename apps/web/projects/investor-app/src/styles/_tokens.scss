@@ -1,0 +1,63 @@
+// ============================================================================
+// ABC FinServe design tokens
+// Colour theme strictly derived from fibe.in:
+//   - Primary brand violet .... #5B37EA (buttons, links, highlights)
+//   - Violet dark (hover) ..... #4623C0
+//   - Violet deep (footer) .... #1D1252
+//   - Violet light (gradient) . #8B6FF5
+//   - Lavender tints .......... #F1EDFE / #E4DCFD (section backgrounds, chips)
+//   - Violet-tinted neutrals .. ink #1C1435, slate #5C5675, line #E9E6F5
+// Typography: Poppins (as used on fibe.in)
+// Every colour on the site must come from this file.
+// ============================================================================
+
+// ---- Brand palette (fibe.in) ----
+$color-primary: #5b37ea;
+$color-primary-dark: #4623c0;
+$color-primary-deep: #1d1252;
+$color-primary-light: #8b6ff5;
+$color-primary-soft: #f1edfe;
+$color-primary-soft-2: #e4dcfd;
+
+// ---- Neutrals (violet-tinted, matching fibe.in) ----
+$color-ink: #1c1435;
+$color-slate: #5c5675;
+$color-muted: #8b87a3;
+$color-line: #e9e6f5;
+$color-bg: #ffffff;
+$color-bg-alt: #f7f5fe;
+
+// ---- Semantic status colours (used sparingly, for data only) ----
+$color-up: #0e9f6c;
+$color-down: #e0446a;
+$color-warn: #b97d10;
+$color-warn-bg: #fdf3e1;
+
+// ---- Typography ----
+$font-sans: 'Poppins', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+
+:root {
+  --fibe-primary: #{$color-primary};
+  --fibe-primary-dark: #{$color-primary-dark};
+  --fibe-primary-deep: #{$color-primary-deep};
+  --fibe-primary-light: #{$color-primary-light};
+  --fibe-primary-soft: #{$color-primary-soft};
+  --fibe-primary-soft-2: #{$color-primary-soft-2};
+  --fibe-ink: #{$color-ink};
+  --fibe-slate: #{$color-slate};
+  --fibe-muted: #{$color-muted};
+  --fibe-line: #{$color-line};
+  --fibe-bg: #{$color-bg};
+  --fibe-bg-alt: #{$color-bg-alt};
+  --fibe-up: #{$color-up};
+  --fibe-down: #{$color-down};
+  --fibe-warn: #{$color-warn};
+  --fibe-warn-bg: #{$color-warn-bg};
+  --fibe-font: #{$font-sans};
+  --fibe-gradient: linear-gradient(135deg, #{$color-primary} 0%, #{$color-primary-light} 100%);
+  --fibe-shadow-sm: 0 1px 3px rgba(29, 18, 82, 0.08);
+  --fibe-shadow-md: 0 8px 24px rgba(29, 18, 82, 0.1);
+  --fibe-shadow-lg: 0 16px 48px rgba(29, 18, 82, 0.16);
+  --fibe-radius: 14px;
+  --fibe-radius-sm: 10px;
+}
