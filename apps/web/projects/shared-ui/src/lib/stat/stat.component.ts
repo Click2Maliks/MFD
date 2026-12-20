@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
-/** Stat tile with a big violet value and a muted label. */
+/** Stat tile with a big teal value and a muted label. */
 @Component({
   selector: 'shared-ui-stat',
   changeDetection: ChangeDetectionStrategy.OnPush,

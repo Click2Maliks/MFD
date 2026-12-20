@@ -2,8 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 /**
- * Dark-violet site footer with platform, company and contact columns
- * plus the mandatory mutual fund risk disclosures.
+ * Charcoal site footer (fibe.in style) with platform, company and contact
+ * columns plus the mandatory mutual fund risk disclosures.
  */
 @Component({
   selector: 'shared-ui-site-footer',

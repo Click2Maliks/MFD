@@ -1,31 +1,52 @@
 // ============================================================================
 // ABC FinServe design tokens
-// Colour theme strictly derived from fibe.in:
-//   - Primary brand violet .... #5B37EA (buttons, links, highlights)
-//   - Violet dark (hover) ..... #4623C0
-//   - Violet deep (footer) .... #1D1252
-//   - Violet light (gradient) . #8B6FF5
-//   - Lavender tints .......... #F1EDFE / #E4DCFD (section backgrounds, chips)
-//   - Violet-tinted neutrals .. ink #1C1435, slate #5C5675, line #E9E6F5
+// Colour theme verified against fibe.in: every value below was pixel-sampled
+// from a full-page render of https://fibe.in/ (December 2026).
+//   - Primary teal ............ #079F9F  (CTA "Get your loan now", links, sliders)
+//   - Teal dark (hover) ....... #057D7D
+//   - Teal light .............. #38B0B0
+//   - Deep teal-blue gradient . #12606B -> #134E6B ("Credit AI Radar" button)
+//   - Orange accent ........... #F8A038  (hero headline accent "Purpose Driven Financing")
+//   - Pink accent ............. #FA3C78  (logo dot)
+//   - Cream header ............ #FFF6EF
+//   - Mint panel .............. #DFF0F0  (calculator result panel)
+//   - Hero tint ............... #F9FDFE
+//   - Pastel band gradient .... #EBFEFD / #F6F6EC / #FEEBE3 / #FDDFE7 ("Fibe at a Glance")
+//   - Footer charcoal ......... #323232
+//   - Ink #000000, slate #5A5A5A, muted #8A8A8A, line #EDEDED
 // Typography: Poppins (as used on fibe.in)
 // Every colour on the site must come from this file.
 // ============================================================================
 
 // ---- Brand palette (fibe.in) ----
-$color-primary: #5b37ea;
-$color-primary-dark: #4623c0;
-$color-primary-deep: #1d1252;
-$color-primary-light: #8b6ff5;
-$color-primary-soft: #f1edfe;
-$color-primary-soft-2: #e4dcfd;
+$color-primary: #079f9f;
+$color-primary-dark: #057d7d;
+$color-primary-deep: #12606b;
+$color-primary-light: #38b0b0;
+$color-primary-soft: #e3f4f4;
+$color-primary-soft-2: #c6e6e6;
 
-// ---- Neutrals (violet-tinted, matching fibe.in) ----
-$color-ink: #1c1435;
-$color-slate: #5c5675;
-$color-muted: #8b87a3;
-$color-line: #e9e6f5;
+// ---- Accents (fibe.in orange headline accent and logo pink dot) ----
+$color-accent: #f8a038;
+$color-accent-pink: #fa3c78;
+
+// ---- Fibe surface colours ----
+$color-cream: #fff6ef;
+$color-mint: #dff0f0;
+$color-hero-tint: #f9fdfe;
+$color-pastel-mint: #ebfefd;
+$color-pastel-cream: #f6f6ec;
+$color-pastel-peach: #feebe3;
+$color-pastel-pink: #fddfe7;
+$color-footer: #323232;
+
+// ---- Neutrals (matching fibe.in: black headings, warm grey body) ----
+$color-ink: #000000;
+$color-slate: #5a5a5a;
+$color-muted: #8a8a8a;
+$color-line: #ededed;
 $color-bg: #ffffff;
-$color-bg-alt: #f7f5fe;
+$color-bg-alt: #f8fafa;
 
 // ---- Semantic status colours (used sparingly, for data only) ----
 $color-up: #0e9f6c;
@@ -43,6 +64,16 @@ $font-sans: 'Poppins', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
   --fibe-primary-light: #{$color-primary-light};
   --fibe-primary-soft: #{$color-primary-soft};
   --fibe-primary-soft-2: #{$color-primary-soft-2};
+  --fibe-accent: #{$color-accent};
+  --fibe-accent-pink: #{$color-accent-pink};
+  --fibe-cream: #{$color-cream};
+  --fibe-mint: #{$color-mint};
+  --fibe-hero-tint: #{$color-hero-tint};
+  --fibe-pastel-mint: #{$color-pastel-mint};
+  --fibe-pastel-cream: #{$color-pastel-cream};
+  --fibe-pastel-peach: #{$color-pastel-peach};
+  --fibe-pastel-pink: #{$color-pastel-pink};
+  --fibe-footer: #{$color-footer};
   --fibe-ink: #{$color-ink};
   --fibe-slate: #{$color-slate};
   --fibe-muted: #{$color-muted};
@@ -55,9 +86,10 @@ $font-sans: 'Poppins', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
   --fibe-warn-bg: #{$color-warn-bg};
   --fibe-font: #{$font-sans};
   --fibe-gradient: linear-gradient(135deg, #{$color-primary} 0%, #{$color-primary-light} 100%);
-  --fibe-shadow-sm: 0 1px 3px rgba(29, 18, 82, 0.08);
-  --fibe-shadow-md: 0 8px 24px rgba(29, 18, 82, 0.1);
-  --fibe-shadow-lg: 0 16px 48px rgba(29, 18, 82, 0.16);
+  --fibe-gradient-deep: linear-gradient(120deg, #{$color-primary-deep} 0%, #134e6b 100%);
+  --fibe-shadow-sm: 0 1px 3px rgba(16, 24, 32, 0.08);
+  --fibe-shadow-md: 0 8px 24px rgba(16, 24, 32, 0.1);
+  --fibe-shadow-lg: 0 16px 48px rgba(16, 24, 32, 0.16);
   --fibe-radius: 14px;
   --fibe-radius-sm: 10px;
 }
