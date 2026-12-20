@@ -1,0 +1,35 @@
+{
+  "name": "abc-finserve-web",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "ng": "ng",
+    "start:investor": "ng serve investor-app",
+    "start:admin": "ng serve admin-app",
+    "start:partner": "ng serve partner-app",
+    "build": "ng build investor-app && ng build admin-app && ng build partner-app",
+    "build:investor": "ng build investor-app --configuration production",
+    "build:admin": "ng build admin-app --configuration production",
+    "build:partner": "ng build partner-app --configuration production",
+    "test": "ng test",
+    "lint": "ng lint"
+  },
+  "dependencies": {
+    "@angular/animations": "^20.0.0",
+    "@angular/common": "^20.0.0",
+    "@angular/compiler": "^20.0.0",
+    "@angular/core": "^20.0.0",
+    "@angular/forms": "^20.0.0",
+    "@angular/platform-browser": "^20.0.0",
+    "@angular/router": "^20.0.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.6.0",
+    "zone.js": "~0.15.0"
+  },
+  "devDependencies": {
+    "@angular-devkit/build-angular": "^20.0.0",
+    "@angular/cli": "^20.0.0",
+    "@angular/compiler-cli": "^20.0.0",
+    "typescript": "~5.8.0"
+  }
+}

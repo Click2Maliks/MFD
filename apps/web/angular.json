@@ -1,0 +1,261 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "investor-app": {
+      "projectType": "application",
+      "root": "projects/investor-app",
+      "sourceRoot": "projects/investor-app/src",
+      "prefix": "investor",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:application",
+          "options": {
+            "outputPath": "dist/investor-app",
+            "index": "projects/investor-app/src/index.html",
+            "browser": "projects/investor-app/src/main.ts",
+            "polyfills": ["zone.js"],
+            "tsConfig": "projects/investor-app/tsconfig.app.json",
+            "assets": [],
+            "styles": [],
+            "scripts": []
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                { "type": "initial", "maximumWarning": "500kB", "maximumError": "1MB" },
+                { "type": "anyComponentStyle", "maximumWarning": "4kB", "maximumError": "8kB" }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "configurations": {
+            "production": { "buildTarget": "investor-app:build:production" },
+            "development": { "buildTarget": "investor-app:build:development" }
+          },
+          "defaultConfiguration": "development"
+        }
+      }
+    },
+    "admin-app": {
+      "projectType": "application",
+      "root": "projects/admin-app",
+      "sourceRoot": "projects/admin-app/src",
+      "prefix": "admin",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:application",
+          "options": {
+            "outputPath": "dist/admin-app",
+            "index": "projects/admin-app/src/index.html",
+            "browser": "projects/admin-app/src/main.ts",
+            "polyfills": ["zone.js"],
+            "tsConfig": "projects/admin-app/tsconfig.app.json",
+            "assets": [],
+            "styles": [],
+            "scripts": []
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                { "type": "initial", "maximumWarning": "500kB", "maximumError": "1MB" },
+                { "type": "anyComponentStyle", "maximumWarning": "4kB", "maximumError": "8kB" }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "configurations": {
+            "production": { "buildTarget": "admin-app:build:production" },
+            "development": { "buildTarget": "admin-app:build:development" }
+          },
+          "defaultConfiguration": "development"
+        }
+      }
+    },
+    "partner-app": {
+      "projectType": "application",
+      "root": "projects/partner-app",
+      "sourceRoot": "projects/partner-app/src",
+      "prefix": "partner",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:application",
+          "options": {
+            "outputPath": "dist/partner-app",
+            "index": "projects/partner-app/src/index.html",
+            "browser": "projects/partner-app/src/main.ts",
+            "polyfills": ["zone.js"],
+            "tsConfig": "projects/partner-app/tsconfig.app.json",
+            "assets": [],
+            "styles": [],
+            "scripts": []
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                { "type": "initial", "maximumWarning": "500kB", "maximumError": "1MB" },
+                { "type": "anyComponentStyle", "maximumWarning": "4kB", "maximumError": "8kB" }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "configurations": {
+            "production": { "buildTarget": "partner-app:build:production" },
+            "development": { "buildTarget": "partner-app:build:development" }
+          },
+          "defaultConfiguration": "development"
+        }
+      }
+    },
+    "shared-ui": {
+      "projectType": "library",
+      "root": "projects/shared-ui",
+      "sourceRoot": "projects/shared-ui/src",
+      "prefix": "shared-ui",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": { "project": "projects/shared-ui/ng-package.json" },
+          "configurations": {
+            "production": { "tsConfig": "projects/shared-ui/tsconfig.lib.json" },
+            "development": { "tsConfig": "projects/shared-ui/tsconfig.lib.json" }
+          },
+          "defaultConfiguration": "production"
+        }
+      }
+    },
+    "shared-auth": {
+      "projectType": "library",
+      "root": "projects/shared-auth",
+      "sourceRoot": "projects/shared-auth/src",
+      "prefix": "shared-auth",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": { "project": "projects/shared-auth/ng-package.json" },
+          "configurations": {
+            "production": { "tsConfig": "projects/shared-auth/tsconfig.lib.json" },
+            "development": { "tsConfig": "projects/shared-auth/tsconfig.lib.json" }
+          },
+          "defaultConfiguration": "production"
+        }
+      }
+    },
+    "shared-api": {
+      "projectType": "library",
+      "root": "projects/shared-api",
+      "sourceRoot": "projects/shared-api/src",
+      "prefix": "shared-api",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": { "project": "projects/shared-api/ng-package.json" },
+          "configurations": {
+            "production": { "tsConfig": "projects/shared-api/tsconfig.lib.json" },
+            "development": { "tsConfig": "projects/shared-api/tsconfig.lib.json" }
+          },
+          "defaultConfiguration": "production"
+        }
+      }
+    },
+    "shared-models": {
+      "projectType": "library",
+      "root": "projects/shared-models",
+      "sourceRoot": "projects/shared-models/src",
+      "prefix": "shared-models",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": { "project": "projects/shared-models/ng-package.json" },
+          "configurations": {
+            "production": { "tsConfig": "projects/shared-models/tsconfig.lib.json" },
+            "development": { "tsConfig": "projects/shared-models/tsconfig.lib.json" }
+          },
+          "defaultConfiguration": "production"
+        }
+      }
+    },
+    "shared-layout": {
+      "projectType": "library",
+      "root": "projects/shared-layout",
+      "sourceRoot": "projects/shared-layout/src",
+      "prefix": "shared-layout",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": { "project": "projects/shared-layout/ng-package.json" },
+          "configurations": {
+            "production": { "tsConfig": "projects/shared-layout/tsconfig.lib.json" },
+            "development": { "tsConfig": "projects/shared-layout/tsconfig.lib.json" }
+          },
+          "defaultConfiguration": "production"
+        }
+      }
+    },
+    "shared-validation": {
+      "projectType": "library",
+      "root": "projects/shared-validation",
+      "sourceRoot": "projects/shared-validation/src",
+      "prefix": "shared-validation",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": { "project": "projects/shared-validation/ng-package.json" },
+          "configurations": {
+            "production": { "tsConfig": "projects/shared-validation/tsconfig.lib.json" },
+            "development": { "tsConfig": "projects/shared-validation/tsconfig.lib.json" }
+          },
+          "defaultConfiguration": "production"
+        }
+      }
+    },
+    "shared-utils": {
+      "projectType": "library",
+      "root": "projects/shared-utils",
+      "sourceRoot": "projects/shared-utils/src",
+      "prefix": "shared-utils",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": { "project": "projects/shared-utils/ng-package.json" },
+          "configurations": {
+            "production": { "tsConfig": "projects/shared-utils/tsconfig.lib.json" },
+            "development": { "tsConfig": "projects/shared-utils/tsconfig.lib.json" }
+          },
+          "defaultConfiguration": "production"
+        }
+      }
+    }
+  },
+  "cli": {
+    "analytics": false
+  }
+}
