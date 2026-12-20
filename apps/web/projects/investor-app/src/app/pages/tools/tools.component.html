@@ -43,9 +43,9 @@
           <input
             class="range"
             type="range"
-            [min]="mode() === 'sip' ? SIP_AMOUNT_BOUNDS.min : LUMPSUM_AMOUNT_BOUNDS.min"
-            [max]="mode() === 'sip' ? SIP_AMOUNT_BOUNDS.max : LUMPSUM_AMOUNT_BOUNDS.max"
-            [step]="mode() === 'sip' ? SIP_AMOUNT_BOUNDS.step : LUMPSUM_AMOUNT_BOUNDS.step"
+            [min]="bounds().min"
+            [max]="bounds().max"
+            [step]="bounds().step"
             [value]="amount()"
             (input)="onAmount($event)"
             aria-label="Investment amount"

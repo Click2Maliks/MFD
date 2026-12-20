@@ -1,0 +1,82 @@
+<section class="page-head">
+  <div class="container">
+    <h1>Talk to us</h1>
+    <p>
+      Questions about goals, funds or paperwork? A relationship manager replies within one
+      working day.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid-2">
+      @if (submitted()) {
+        <div class="card card--pad auth-success">
+          <div class="auth-success__icon">&#10003;</div>
+          <h3>Message received</h3>
+          <p class="muted">Thanks {{ name }} - we will reply to {{ email }} within one working day.</p>
+          <p class="small muted">Demo build: the form validates locally and will be wired to the backend contact API.</p>
+        </div>
+      } @else {
+        <form class="card card--pad" (submit)="onSubmit($event)">
+          <div class="field">
+            <label class="label" for="c-name">Full name</label>
+            <input id="c-name" class="input" type="text" [value]="name" (input)="onName($event)" />
+          </div>
+          <div class="field">
+            <label class="label" for="c-email">Email</label>
+            <input id="c-email" class="input" type="email" [value]="email" (input)="onEmail($event)" />
+          </div>
+          <div class="field">
+            <label class="label" for="c-topic">What is this about?</label>
+            <select id="c-topic" class="select" [value]="topic" (change)="onTopic($event)">
+              <option>Start investing</option>
+              <option>Portfolio review</option>
+              <option>NRI investing</option>
+              <option>General question</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="label" for="c-message">Message</label>
+            <textarea
+              id="c-message"
+              class="textarea"
+              [value]="message"
+              (input)="onMessage($event)"
+            ></textarea>
+          </div>
+          @if (error()) {
+            <div class="auth-error">{{ error() }}</div>
+          }
+          <button class="btn btn--primary btn--block" type="submit">Send message</button>
+          <p class="small muted">Demo build: submissions are not sent to a backend yet.</p>
+        </form>
+      }
+
+      <div>
+        <div class="feature">
+          <span class="feature__icon">MAIL</span>
+          <h3 class="feature__title">Email</h3>
+          <p class="feature__text">
+            <a href="mailto:support@abcfinserve.com">support@abcfinserve.com</a> - replies within
+            one working day.
+          </p>
+        </div>
+        <div class="feature mt-lg">
+          <span class="feature__icon">HRS</span>
+          <h3 class="feature__title">Office hours</h3>
+          <p class="feature__text">Monday to Saturday, 9:30&ndash;18:30 IST. Calls by appointment.</p>
+        </div>
+        <div class="feature mt-lg">
+          <span class="feature__icon">REG</span>
+          <h3 class="feature__title">Grievances</h3>
+          <p class="feature__text">
+            Write to us first; if unresolved in 7 working days you may escalate via SEBI SCORES.
+            See <a routerLink="/disclosures">disclosures</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

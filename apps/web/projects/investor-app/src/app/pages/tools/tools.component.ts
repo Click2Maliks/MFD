@@ -1,17 +1,19 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { SectionTitleComponent } from '@abcfinserve/shared-ui';
 
 import { lumpsumFutureValue, sipFutureValue } from '../../core/calculators';
 import { formatInr } from '../../core/format';
 
 type CalcMode = 'sip' | 'lumpsum';
 
+const SIP_AMOUNT_BOUNDS = { min: 500, max: 100_000, step: 500 } as const;
+const LUMPSUM_AMOUNT_BOUNDS = { min: 5_000, max: 1_000_000, step: 5_000 } as const;
+
 /** SIP and lumpsum projection calculators with shared sliders. */
 @Component({
   selector: 'investor-tools',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, SectionTitleComponent],
+  imports: [RouterLink],
   templateUrl: './tools.component.html',
 })
 export class ToolsComponent {
@@ -19,6 +21,11 @@ export class ToolsComponent {
   protected readonly amount = signal(10_000);
   protected readonly years = signal(10);
   protected readonly rate = signal(12);
+
+  /** Slider bounds for the active mode, exposed for the template. */
+  protected readonly bounds = computed(() =>
+    this.mode() === 'sip' ? SIP_AMOUNT_BOUNDS : LUMPSUM_AMOUNT_BOUNDS,
+  );
 
   protected readonly result = computed(() => {
     if (this.mode() === 'sip') {
@@ -37,7 +44,7 @@ export class ToolsComponent {
 
   protected setMode(mode: CalcMode): void {
     this.mode.set(mode);
-    const bounds = mode === 'sip' ? SIP_AMOUNT_BOUNDS : LUMPSUM_AMOUNT_BOUNDS;
+    const bounds = this.bounds();
     this.amount.set(Math.min(bounds.max, Math.max(bounds.min, this.amount())));
   }
 
@@ -53,6 +60,3 @@ export class ToolsComponent {
     this.rate.set(Number((event.target as HTMLInputElement).value) || 0);
   }
 }
-
-const SIP_AMOUNT_BOUNDS = { min: 500, max: 100_000, step: 500 } as const;
-const LUMPSUM_AMOUNT_BOUNDS = { min: 5_000, max: 1_000_000, step: 5_000 } as const;

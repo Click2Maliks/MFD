@@ -1,0 +1,73 @@
+<section class="section">
+  <div class="container auth-wrap">
+    <div class="auth-card">
+      @switch (step()) {
+        @case (1) {
+          <h1 class="auth-title">Welcome back</h1>
+          <p class="auth-sub">Sign in with your mobile number to continue to your portfolio.</p>
+          <div class="field">
+            <label class="label" for="mobile">Mobile number</label>
+            <input
+              id="mobile"
+              class="input"
+              type="tel"
+              inputmode="numeric"
+              maxlength="10"
+              placeholder="10-digit mobile"
+              [value]="mobile"
+              (input)="onMobile($event)"
+            />
+          </div>
+          @if (error()) {
+            <div class="auth-error">{{ error() }}</div>
+          }
+          <button type="button" class="btn btn--primary btn--block" (click)="sendOtp()">
+            Send OTP
+          </button>
+          <p class="small muted">
+            New here? <a routerLink="/funds">Explore funds</a> first - no account needed.
+          </p>
+        }
+        @case (2) {
+          <h1 class="auth-title">Enter OTP</h1>
+          <p class="auth-sub">A 6-digit code was sent to +91 {{ mobile }}.</p>
+          <div class="field">
+            <label class="label" for="otp">One-time password</label>
+            <input
+              id="otp"
+              class="input"
+              type="text"
+              inputmode="numeric"
+              maxlength="6"
+              [value]="otp"
+              (input)="onOtp($event)"
+            />
+          </div>
+          @if (error()) {
+            <div class="auth-error">{{ error() }}</div>
+          }
+          <button type="button" class="btn btn--primary btn--block" (click)="verifyOtp()">
+            Verify &amp; continue
+          </button>
+          <button type="button" class="btn btn--ghost btn--block" (click)="backToMobile()">
+            Change number
+          </button>
+        }
+        @case (3) {
+          <div class="auth-success">
+            <div class="auth-success__icon">&#10003;</div>
+            <h1 class="auth-title">You are signed in</h1>
+            <p class="auth-sub">
+              The portfolio dashboard connects here once the investor APIs are live.
+            </p>
+            <a class="btn btn--primary btn--block" routerLink="/funds">Explore funds meanwhile</a>
+          </div>
+        }
+      }
+    </div>
+    <p class="auth-note mt-lg">
+      Demo sign-in: no real authentication yet. This flow will be wired to shared-auth and the
+      backend investor APIs in production.
+    </p>
+  </div>
+</section>

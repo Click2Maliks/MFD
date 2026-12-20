@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import type { Fund } from '@abcfinserve/shared-models';
 import { FundCardComponent } from '@abcfinserve/shared-ui';
 
@@ -9,7 +8,7 @@ import { FundService, type CategoryFilter, type SortKey } from '../../core/fund.
 @Component({
   selector: 'investor-funds',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, FundCardComponent],
+  imports: [FundCardComponent],
   templateUrl: './funds.component.html',
 })
 export class FundsComponent {
