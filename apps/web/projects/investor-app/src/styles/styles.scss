@@ -1,6 +1,7 @@
 // ============================================================================
 // ABC FinServe - global stylesheet.
 // Strict fibe.in colour theme: every colour token lives in _tokens.scss.
+// Values extracted from the live fibe.in site (see _tokens.scss header).
 // ============================================================================
 @use './tokens' as *;
 
@@ -18,7 +19,7 @@ html {
 body {
   margin: 0;
   font-family: var(--fibe-font);
-  color: var(--fibe-ink);
+  color: var(--fibe-plain); // fibe plain-grey body text
   background: var(--fibe-bg);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -30,7 +31,7 @@ h3,
 h4 {
   margin: 0 0 0.5rem;
   line-height: 1.22;
-  color: var(--fibe-ink);
+  color: var(--fibe-ink); // fibe jet-grey headings
   font-weight: 700;
 }
 
@@ -79,20 +80,16 @@ svg {
 }
 
 .section--alt {
-  background: var(--fibe-bg-alt);
+  background: var(--fibe-bg-alt); // fibe light-blue surface
 }
 
-// fibe.in pastel band ("Fibe at a Glance"): mint -> cream -> peach -> pink.
+// fibe.in signature band ("Fibe at a Glance"):
+// bg-gradient-to-r from-[#E9FFFF] via-[#FFF2E1] to-[#FDDFE8].
 .section--tint {
-  background: linear-gradient(
-    90deg,
-    $color-pastel-mint 0%,
-    $color-pastel-cream 34%,
-    $color-pastel-peach 68%,
-    $color-pastel-pink 100%
-  );
+  background: var(--fibe-gradient-band);
 }
 
+// fibe.in dark sections: from-[#024040] via-[#002A2A] teal-green gradient.
 .section--dark {
   background: var(--fibe-gradient-deep);
   color: #fff;
@@ -133,7 +130,7 @@ svg {
 }
 
 .muted {
-  color: var(--fibe-muted);
+  color: var(--fibe-muted); // fibe cement-grey
 }
 
 .small {
@@ -150,14 +147,14 @@ svg {
   font-weight: 600;
 }
 
-// ---- Buttons ----
+// ---- Buttons (fibe.in: rounded-lg, primary fill with matching border) ----
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  border: 2px solid transparent;
-  border-radius: 999px;
+  border: 1.5px solid transparent;
+  border-radius: var(--fibe-radius-sm); // fibe rounded-lg
   padding: 12px 26px;
   font-family: inherit;
   font-size: 0.95rem;
@@ -174,18 +171,21 @@ svg {
   transform: translateY(1px);
 }
 
+// fibe CTA: bg-primary hover:bg-primary-dark border border-primary text-white.
 .btn--primary {
   background: var(--fibe-primary);
+  border-color: var(--fibe-primary);
   color: #fff;
 }
 
 .btn--primary:hover {
   background: var(--fibe-primary-dark);
+  border-color: var(--fibe-primary-dark);
   color: #fff;
 }
 
 .btn--ghost {
-  background: transparent;
+  background: #fff;
   color: var(--fibe-primary);
   border-color: var(--fibe-primary-soft-2);
 }
@@ -201,8 +201,8 @@ svg {
 }
 
 .btn--light:hover {
-  background: var(--fibe-mint);
-  color: var(--fibe-primary-deep);
+  background: var(--fibe-primary-tint);
+  color: var(--fibe-primary-dark);
 }
 
 .btn--outline-light {
@@ -231,6 +231,7 @@ svg {
 }
 
 // ---- Badges & chips ----
+// Soft chip: pale teal tint with deep teal text (fibe teal scale).
 .badge {
   display: inline-flex;
   align-items: center;
@@ -239,7 +240,7 @@ svg {
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.02em;
-  background: var(--fibe-primary-soft);
+  background: var(--fibe-primary-tint);
   color: var(--fibe-primary-dark);
 }
 
@@ -260,11 +261,12 @@ svg {
 
 .badge--neutral {
   background: var(--fibe-bg-alt);
-  color: var(--fibe-slate);
+  color: var(--fibe-sub);
 }
 
+// fibe "New" chip: bg-[#079F9F] text-white rounded-full.
 .badge--deep {
-  background: rgba($color-ink, 0.82);
+  background: var(--fibe-primary);
   color: #fff;
 }
 
@@ -277,7 +279,7 @@ svg {
 .chip {
   border: 1px solid var(--fibe-line);
   background: #fff;
-  color: var(--fibe-slate);
+  color: var(--fibe-sub);
   border-radius: 999px;
   padding: 8px 18px;
   font-family: inherit;
@@ -301,12 +303,12 @@ svg {
   color: #fff;
 }
 
-// ---- Header (fibe.in: warm cream band) ----
+// ---- Header (white sticky band, near-black wordmark, fibe triple dots) ----
 .site-header {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba($color-cream, 0.95);
+  background: rgba($color-white, 0.92);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--fibe-line);
 }
@@ -321,21 +323,17 @@ svg {
 .brand {
   display: inline-flex;
   align-items: baseline;
-  gap: 2px;
   font-weight: 800;
   font-size: 1.3rem;
   letter-spacing: -0.01em;
 }
 
-.brand__mark {
-  color: var(--fibe-ink);
-}
-
+.brand__mark,
 .brand__name {
-  color: var(--fibe-primary);
+  color: var(--fibe-ink); // fibe: near-black wordmark
 }
 
-// Orange dot, echoing the fibe logo dots.
+// fibe logo signature: teal / pink / orange triple dot after the wordmark.
 .brand::after {
   content: '';
   width: 7px;
@@ -345,10 +343,16 @@ svg {
   margin-left: 5px;
   align-self: flex-end;
   margin-bottom: 6px;
+  box-shadow:
+    -10px 0 0 var(--fibe-primary),
+    10px 0 0 var(--fibe-accent-pink);
 }
 
-.brand--light .brand__mark {
-  color: #fff;
+.brand--light {
+  .brand__mark,
+  .brand__name {
+    color: #fff;
+  }
 }
 
 .site-nav {
@@ -359,7 +363,7 @@ svg {
 }
 
 .site-nav__link {
-  color: var(--fibe-slate);
+  color: var(--fibe-plain);
   font-weight: 500;
   font-size: 0.94rem;
 }
@@ -415,7 +419,7 @@ svg {
     flex-direction: column;
     align-items: stretch;
     gap: 4px;
-    background: var(--fibe-cream);
+    background: var(--fibe-bg);
     border-bottom: 1px solid var(--fibe-line);
     box-shadow: var(--fibe-shadow-md);
     padding: 16px 24px 20px;
@@ -423,7 +427,7 @@ svg {
 
   .site-nav--open .site-nav__link {
     padding: 10px 4px;
-    border-bottom: 1px solid var(--fibe-bg-alt);
+    border-bottom: 1px solid var(--fibe-line-soft);
   }
 
   .site-nav__actions {
@@ -433,9 +437,10 @@ svg {
   }
 }
 
-// ---- Hero (fibe.in: cream into mint-white, black headline, orange accent word) ----
+// ---- Hero (fibe.in exact wash: bg-gradient-to-t #EBFFFF91 -> #FFF3F78F,
+//      black headline with yellow-orange accent phrase) ----
 .hero {
-  background: linear-gradient(180deg, $color-cream 0%, $color-hero-tint 62%, $color-bg 100%);
+  background: var(--fibe-gradient-hero);
   padding: 84px 0 76px;
 }
 
@@ -450,8 +455,9 @@ svg {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: var(--fibe-mint);
-  color: var(--fibe-primary-dark);
+  background: var(--fibe-bg);
+  border: 1px solid var(--fibe-line);
+  color: var(--fibe-sub);
   font-weight: 600;
   font-size: 0.82rem;
   border-radius: 999px;
@@ -474,14 +480,14 @@ svg {
   margin-bottom: 16px;
 }
 
-// fibe.in highlights the second headline line in orange.
+// fibe.in highlights the second headline line in yellow-orange.
 .hero__title em {
   font-style: normal;
   color: var(--fibe-accent);
 }
 
 .hero__lead {
-  color: var(--fibe-slate);
+  color: var(--fibe-plain);
   font-size: 1.08rem;
   max-width: 540px;
   margin-bottom: 28px;
@@ -495,11 +501,11 @@ svg {
 }
 
 .hero__note {
-  color: var(--fibe-muted);
+  color: var(--fibe-cement);
   font-size: 0.88rem;
 }
 
-// fibe.in "Credit AI Radar" dark teal-blue gradient, reused for the panel.
+// Dark app panel: fibe deep teal-green gradient (#024040 -> #002A2A).
 .hero__panel {
   background: var(--fibe-gradient-deep);
   border-radius: 22px;
@@ -540,7 +546,7 @@ svg {
   font-size: 1.05rem;
 }
 
-// ---- Stats strip ----
+// ---- Stats strip (fibe "Fibe at a Glance": black figures on the band) ----
 .stats-strip {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -559,12 +565,12 @@ svg {
 .stat__value {
   font-size: 1.65rem;
   font-weight: 800;
-  color: var(--fibe-primary);
+  color: var(--fibe-ink); // fibe: black figures
   letter-spacing: -0.01em;
 }
 
 .stat__label {
-  color: var(--fibe-slate);
+  color: var(--fibe-sub);
   font-size: 0.88rem;
   margin-top: 2px;
 }
@@ -572,7 +578,7 @@ svg {
 .section--tint .stat,
 .section--alt .stat {
   background: transparent;
-  border-color: var(--fibe-primary-soft-2);
+  border-color: var(--fibe-primary-tint);
   box-shadow: none;
 }
 
@@ -590,7 +596,7 @@ svg {
 
 .section--tint .card,
 .section--alt .card {
-  border-color: var(--fibe-primary-soft-2);
+  border-color: var(--fibe-primary-tint);
 }
 
 .product-card {
@@ -619,8 +625,8 @@ svg {
   align-items: center;
   justify-content: center;
   border-radius: 14px;
-  background: var(--fibe-primary-soft);
-  color: var(--fibe-primary);
+  background: var(--fibe-primary-tint);
+  color: var(--fibe-primary-dark);
   font-weight: 700;
   font-size: 0.8rem;
   letter-spacing: 0.04em;
@@ -632,7 +638,7 @@ svg {
 }
 
 .product-card__text {
-  color: var(--fibe-slate);
+  color: var(--fibe-sub);
   font-size: 0.92rem;
   flex: 1;
 }
@@ -651,7 +657,7 @@ svg {
 
 .section--tint .feature {
   background: transparent;
-  border-color: var(--fibe-primary-soft-2);
+  border-color: var(--fibe-primary-tint);
 }
 
 .feature__icon {
@@ -661,8 +667,8 @@ svg {
   align-items: center;
   justify-content: center;
   border-radius: 12px;
-  background: var(--fibe-primary-soft);
-  color: var(--fibe-primary);
+  background: var(--fibe-primary-tint);
+  color: var(--fibe-primary-dark);
   font-weight: 700;
   font-size: 0.82rem;
   margin-bottom: 14px;
@@ -675,7 +681,7 @@ svg {
 }
 
 .feature__text {
-  color: var(--fibe-slate);
+  color: var(--fibe-sub);
   font-size: 0.9rem;
   margin: 0;
 }
@@ -707,7 +713,7 @@ svg {
 }
 
 .section-title__description {
-  color: var(--fibe-slate);
+  color: var(--fibe-sub);
   margin: 10px 0 0;
 }
 
@@ -808,7 +814,7 @@ svg {
 .fund-card__meta {
   display: flex;
   justify-content: space-between;
-  color: var(--fibe-slate);
+  color: var(--fibe-sub);
   font-size: 0.82rem;
 }
 
@@ -863,7 +869,7 @@ svg {
 
 .data-table td {
   padding: 12px 16px;
-  border-bottom: 1px solid var(--fibe-bg-alt);
+  border-bottom: 1px solid var(--fibe-line-soft);
 }
 
 .data-table tr:last-child td {
@@ -885,7 +891,7 @@ svg {
 }
 
 .spark__area {
-  fill: var(--fibe-mint);
+  fill: var(--fibe-primary-tint);
 }
 
 // ---- Forms ----
@@ -906,7 +912,7 @@ svg {
 .textarea {
   font-family: inherit;
   font-size: 0.95rem;
-  color: var(--fibe-ink);
+  color: var(--fibe-plain);
   background: #fff;
   border: 1.5px solid var(--fibe-line);
   border-radius: var(--fibe-radius-sm);
@@ -918,7 +924,7 @@ svg {
 .select:focus,
 .textarea:focus {
   outline: none;
-  border-color: var(--fibe-primary);
+  border-color: var(--fibe-primary); // fibe focus:border-primary
 }
 
 .textarea {
@@ -958,7 +964,7 @@ svg {
 
 .tool-tabs {
   display: inline-flex;
-  background: var(--fibe-mint);
+  background: var(--fibe-primary-tint);
   border-radius: 999px;
   padding: 5px;
   gap: 4px;
@@ -1001,9 +1007,9 @@ svg {
   font-weight: 800;
 }
 
-// fibe.in calculator result panel: mint background with black figures.
+// fibe calculator result panel: latte background with ink figures.
 .result-card--accent {
-  background: var(--fibe-mint);
+  background: var(--fibe-cream); // fibe latte #FEF9EB
 }
 
 .result-card--accent .result-card__value {
@@ -1011,7 +1017,7 @@ svg {
 }
 
 .result-card--accent .result-card__label {
-  color: var(--fibe-slate);
+  color: var(--fibe-sub);
 }
 
 .result-card__label {
@@ -1035,7 +1041,7 @@ svg {
   flex: 1;
   height: 12px;
   border-radius: 999px;
-  background: var(--fibe-primary-soft-2);
+  background: var(--fibe-primary-tint);
   overflow: hidden;
 }
 
@@ -1048,7 +1054,7 @@ svg {
   background: var(--fibe-primary);
 }
 
-// Growth bar carries the fibe.in orange accent.
+// Growth bar carries the fibe yellow-orange accent.
 .viz__bar--gain {
   background: var(--fibe-accent);
 }
@@ -1095,14 +1101,14 @@ svg {
 }
 
 .step__text {
-  color: var(--fibe-slate);
+  color: var(--fibe-sub);
   font-size: 0.88rem;
   margin: 0;
 }
 
 // White-card content inside the dark band keeps its normal ink/slate colours.
 .section--dark .step__text {
-  color: var(--fibe-slate);
+  color: var(--fibe-sub);
 }
 
 // ---- Quotes ----
@@ -1115,7 +1121,7 @@ svg {
 }
 
 .quote__text {
-  color: var(--fibe-slate);
+  color: var(--fibe-sub);
   font-size: 0.94rem;
   font-style: italic;
 }
@@ -1133,7 +1139,7 @@ svg {
   font-size: 0.8rem;
 }
 
-// ---- CTA band (fibe.in dark teal-blue gradient) ----
+// ---- CTA band (fibe deep teal-green gradient #024040 -> #002A2A) ----
 .cta-band {
   background: var(--fibe-gradient-deep);
   border-radius: 24px;
@@ -1182,14 +1188,14 @@ svg {
 .empty-state {
   padding: 60px 20px;
   text-align: center;
-  color: var(--fibe-slate);
+  color: var(--fibe-sub);
 }
 
 // ---- Holdings meter ----
 .meter {
   height: 8px;
   border-radius: 999px;
-  background: var(--fibe-primary-soft);
+  background: var(--fibe-primary-tint);
   overflow: hidden;
 }
 
@@ -1204,7 +1210,7 @@ svg {
   grid-template-columns: 1fr auto;
   gap: 4px 12px;
   padding: 10px 0;
-  border-bottom: 1px solid var(--fibe-bg-alt);
+  border-bottom: 1px solid var(--fibe-line-soft);
 }
 
 .holding-row:last-child {
@@ -1248,7 +1254,7 @@ svg {
 }
 
 .auth-sub {
-  color: var(--fibe-slate);
+  color: var(--fibe-sub);
   font-size: 0.92rem;
   margin-bottom: 24px;
 }
@@ -1263,7 +1269,7 @@ svg {
 }
 
 .auth-note {
-  background: var(--fibe-mint);
+  background: var(--fibe-primary-tint);
   color: var(--fibe-primary-dark);
   border-radius: var(--fibe-radius-sm);
   padding: 12px 16px;
@@ -1301,7 +1307,7 @@ svg {
 
 .legal-block p,
 .legal-block li {
-  color: var(--fibe-slate);
+  color: var(--fibe-sub);
   font-size: 0.93rem;
 }
 
@@ -1310,9 +1316,9 @@ svg {
   margin: 8px 0;
 }
 
-// ---- Page header (fibe.in: light pastel band with black text) ----
+// ---- Page header (fibe signature pastel band) ----
 .page-head {
-  background: linear-gradient(120deg, $color-pastel-cream 0%, $color-pastel-mint 100%);
+  background: var(--fibe-gradient-band);
   color: var(--fibe-ink);
   padding: 56px 0 48px;
 }
@@ -1324,12 +1330,12 @@ svg {
 }
 
 .page-head p {
-  color: var(--fibe-slate);
+  color: var(--fibe-plain);
   max-width: 640px;
   margin: 0;
 }
 
-// ---- Footer (fibe.in: charcoal band) ----
+// ---- Footer (fibe.in: jet-grey #1F1F1F band) ----
 .site-footer {
   background: var(--fibe-footer);
   color: rgba(255, 255, 255, 0.82);

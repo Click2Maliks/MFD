@@ -2,8 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 /**
- * Deep teal-green site footer (fibe.in style) with platform, company and
- * contact columns plus the mandatory mutual fund risk disclosures.
+ * Jet-grey site footer (#1F1F1F - fibe.in bg-jet-grey) with platform,
+ * company and contact columns plus the mandatory mutual fund disclosures.
  */
 @Component({
   selector: 'shared-ui-site-footer',
