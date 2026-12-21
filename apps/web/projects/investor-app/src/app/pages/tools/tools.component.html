@@ -125,7 +125,7 @@
             [class.chip--active]="cat() === category.id"
             (click)="setCat(category.id)"
           >
-            {{ category.name }}
+            {{ category.name }} ({{ countFor(category.id) }})
           </button>
         }
       </div>
@@ -133,7 +133,7 @@
       @for (group of visibleGroups(); track group.category.id) {
         <div class="calc-group">
           <div class="calc-group__head">
-            <h2>{{ group.category.name }}</h2>
+            <h2>{{ group.category.name }} · {{ group.items.length }} calculators</h2>
             <p>{{ group.category.blurb }}</p>
           </div>
           <div class="calc-card-grid">
