@@ -4,10 +4,11 @@
   "private": true,
   "scripts": {
     "ng": "ng",
+    "start": "ng serve investor-app",
     "start:investor": "ng serve investor-app",
     "start:admin": "ng serve admin-app",
     "start:partner": "ng serve partner-app",
-    "build": "ng build investor-app && ng build admin-app && ng build partner-app",
+    "build": "ng build investor-app",
     "build:investor": "ng build investor-app --configuration production",
     "build:admin": "ng build admin-app --configuration production",
     "build:partner": "ng build partner-app --configuration production",
