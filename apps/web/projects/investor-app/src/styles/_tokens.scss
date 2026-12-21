@@ -1,60 +1,120 @@
 // ============================================================================
-// ABC FinServe design tokens - fibe.in colour theme (verified palette).
+// ABC FinServe design tokens - fibe.in colour theme.
 //
-// fibe.in itself is geo-blocked from this sandbox (CloudFront 403), so every
-// brand value below was pixel-sampled from OFFICIAL Fibe brand assets served
-// by Google's asset CDN (the Fibe app icon and app marketing renders), which
-// share fibe.in's design system:
-//   - Fibe logo dots ....... teal #079FA0, pink #FF3D79, orange #F8A640,
-//     wordmark black #000000 (app icon, 512px)
-//   - CTA button fill ...... #089F9F mode (matches the teal logo dot)
-//   - Dark teal-green bands  #023031..#023632 cluster (deep gradient stops)
-//   - Neon-cyan highlight .. #00F0F6 (headline accent on dark panels)
-//   - Cream card ........... #FFFAEC, ice-blue panel #EDF7FA (app screens)
-//   - Light teal track ..... #B2DCDB (progress/track tint)
-// Typography: Poppins (as used on fibe.in)
+// PROVENANCE (2026-12-21): every brand value below was extracted from the
+// LIVE fibe.in website - the site HTML and its compiled Tailwind CSS bundle
+// (/_next/static/css/*.css), which contains fibe's own Tailwind config
+// palette with their in-house colour names. This is fibe.in's actual
+// production design system, not an approximation:
+//
+//   primary        #079F9F   bg-primary / border-primary (CTA fill, "New" chips)
+//   secondary      #EBFFFF   bg-secondary (icy mint surface)
+//   cherry-pink    #FF3E79   text-warning / border-cherry-pink (8 hits)
+//   yellow-orange  #F8A63F   bg-yellow-orange + 12x SVG logo fills
+//   jet-grey       #1F1F1F   bg-jet-grey (site FOOTER band)
+//   midnight-black #262626   bg-midnight-black
+//   plain-grey     #333333   text-plain-grey (body text, icons)
+//   elephant-grey  #434343   text-elephant-grey
+//   soft-grey      #555454   text-soft-grey
+//   sub-grey       #5C5C5C   text-sub-grey (secondary text)
+//   cement-grey    #999999   text-cement-grey (muted text)
+//   light-grey     #E6E6E6   border-light-grey
+//   lightest-grey  #F2F1F1   bg-lightest-grey
+//   faint-pink     #FFF8FA   bg-faint-pink
+//   light-pink     #FFF5F8   bg-light-pink
+//   lavender-blush #FDEFF3   bg-lavender-blush
+//   latte          #FEF9EB   bg-latte / to-latte
+//   mint-cream     #F6FFFF   bg-mint-cream
+//   light-blue     #FAFCFF   bg-light-blue / from-light-blue
+//   sky-blue       #F4FAFF   bg-sky-blue
+//   alice-blue     #F4F7FF   bg-alice-blue
+//
+// Signature fibe.in gradients found in the homepage markup:
+//   hero wash   bg-gradient-to-t from-[#EBFFFF91] to-[#FFF3F78F]
+//   stats band  bg-gradient-to-r from-[#E9FFFF] via-[#FFF2E1] to-[#FDDFE8]
+//   dark bands  from-[#024040] via-[#002A2A] (deep teal-green sections)
+//   teal scale  #0ABABA #098989 #3FC1C1 #8DD9D9 #D5EBEB #085859 #035050
+//   pink scale  #FF6695 #FF8DB0 #FFAAC4 #E44274 #DB3568
+//   navy scale  #071C49 #28345A #38477A #3155B4 #5387FF #D9E8FF #AED3FF
+//
+// Typography: fibe.in loads "gilroy" (400/500/600/700). Gilroy is a
+// commercial typeface, so the site uses Poppins - the closest freely
+// available geometric sans - with the same weight range.
+//
 // Every colour on the site must come from this file - no hardcoded values.
 // ============================================================================
 
-// ---- Brand palette (official Fibe logo teal + CTA button fill) ----
-$color-primary: #079fa0;
-$color-primary-dark: #068283;
-$color-primary-deep: #03393a;
-$color-primary-deep-2: #022627;
-$color-primary-light: #38b0b0;
-$color-primary-soft: #e1f4f4;
-$color-primary-soft-2: #c6e6e6;
+// ---- Brand teal (fibe "primary" + their teal gradient scale) ----
+$color-primary: #079f9f; // fibe primary - CTA fill, chips, focus borders
+$color-primary-dark: #085859; // fibe teal scale - hover states
+$color-primary-deep: #024040; // fibe dark band gradient start
+$color-primary-deep-2: #002a2a; // fibe dark band gradient end
+$color-primary-light: #0ababa; // fibe teal scale
+$color-primary-soft: #3fc1c1; // fibe teal scale
+$color-primary-soft-2: #8dd9d9; // fibe teal scale
+$color-primary-tint: #d5ebeb; // fibe pale teal track/tint
 
-// ---- Signature accents (official Fibe logo dots + dark-section highlight) ----
-$color-accent: #f8a640;
-$color-accent-pink: #ff3d79;
-$color-highlight: #00f0f6;
+// ---- Signature accents (fibe cherry-pink + yellow-orange) ----
+$color-accent: #f8a63f; // fibe yellow-orange - headline accent + logo dots
+$color-accent-pink: #ff3e79; // fibe cherry-pink / warning
+$color-accent-pink-deep: #e44274; // fibe pink scale
+$color-accent-pink-soft: #ffaac4; // fibe pink scale
+$color-highlight: #8dd9d9; // pale-teal accent used on dark panels
 
-// ---- Fibe surface colours (official app screens) ----
-$color-cream: #fffaec;
-$color-ice: #edf7fa;
-$color-mint: #e4f3f3;
-$color-hero-tint: #edf7fa;
-$color-pastel-mint: #edf7fa;
-$color-pastel-cream: #fffaec;
-$color-pastel-peach: #fdeedd;
-$color-pastel-pink: #fde3ea;
-$color-footer: #03393a;
+// ---- Signature fibe.in surfaces ----
+$color-secondary: #ebffff; // fibe "secondary" - icy mint
+$color-mint: #f6ffff; // fibe mint-cream
+$color-cream: #fef9eb; // fibe latte
+$color-faint-pink: #fff8fa; // fibe faint-pink
+$color-light-pink: #fff5f8; // fibe light-pink
+$color-lavender-blush: #fdeff3; // fibe lavender-blush
+$color-ice: #ebffff; // alias of secondary - icy panel tint
+$color-hero-tint: #ebffff; // hero wash base (used inside --fibe-gradient-hero)
 
-// ---- Neutrals (fibe.in: pure black text, cool grey support) ----
-$color-ink: #000000;
+// ---- Signature fibe.in pastel band + hero wash ----
+$color-band-ice: #e9ffff; // band gradient start (from-[#E9FFFF])
+$color-band-peach: #fff2e1; // band gradient middle (via/to-[#FFF2E1])
+$color-band-pink: #fddfe8; // band gradient end (to-[#FDDFE8])
+$color-hero-wash-a: #ebffff91; // hero wash bottom (from-[#EBFFFF91])
+$color-hero-wash-b: #fff3f78f; // hero wash top (to-[#FFF3F78F])
+
+// ---- fibe navy scale (app UI accents, sparing use) ----
+$color-navy: #071c49;
+$color-navy-mid: #28345a;
+$color-navy-bright: #5387ff;
+$color-navy-tint: #d9e8ff;
+$color-alice: #f4f7ff; // fibe alice-blue
+$color-sky: #f4faff; // fibe sky-blue
+$color-light-blue: #fafcff; // fibe light-blue
+
+// ---- Neutrals (fibe's own named grey scale) ----
+$color-jet: #1f1f1f; // fibe jet-grey - footer band + darkest headings
+$color-midnight: #262626; // fibe midnight-black
+$color-plain: #333333; // fibe plain-grey - body text
+$color-elephant: #434343; // fibe elephant-grey
+$color-soft-grey: #555454; // fibe soft-grey
+$color-sub: #5c5c5c; // fibe sub-grey - secondary text
+$color-cement: #999999; // fibe cement-grey - muted text
+$color-mid-grey: #d9d9d9; // fibe mid-grey
+$color-line: #e6e6e6; // fibe light-grey - borders
+$color-line-soft: #f2f1f1; // fibe lightest-grey
+
+// Compatibility aliases (values now point at the matching fibe tokens).
+$color-ink: $color-jet; // headings
+$color-slate: $color-sub; // secondary text
+$color-muted: $color-cement; // muted text
+
+// ---- Surfaces ----
 $color-white: #ffffff;
-$color-slate: #445254;
-$color-muted: #7f8d8e;
-$color-line: #e4efef;
 $color-bg: #ffffff;
-$color-bg-alt: #f6fafa;
+$color-bg-alt: #fafcff; // fibe light-blue - alt surface
+$color-footer: $color-jet; // fibe jet-grey footer band
 
-// ---- Semantic status colours (used sparingly, for data only) ----
+// ---- Semantic status colours (fund data only, kept semantic) ----
 $color-up: #0e9f6c;
 $color-down: #e0446a;
 $color-warn: #b97d10;
-$color-warn-bg: #fdf3e1;
+$color-warn-bg: $color-cream; // fibe latte
 
 // ---- Typography ----
 $font-sans: 'Poppins', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
@@ -67,35 +127,73 @@ $font-sans: 'Poppins', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
   --fibe-primary-light: #{$color-primary-light};
   --fibe-primary-soft: #{$color-primary-soft};
   --fibe-primary-soft-2: #{$color-primary-soft-2};
+  --fibe-primary-tint: #{$color-primary-tint};
   --fibe-accent: #{$color-accent};
   --fibe-accent-pink: #{$color-accent-pink};
+  --fibe-accent-pink-deep: #{$color-accent-pink-deep};
+  --fibe-accent-pink-soft: #{$color-accent-pink-soft};
   --fibe-highlight: #{$color-highlight};
-  --fibe-cream: #{$color-cream};
-  --fibe-ice: #{$color-ice};
+  --fibe-secondary: #{$color-secondary};
   --fibe-mint: #{$color-mint};
-  --fibe-hero-tint: #{$color-hero-tint};
-  --fibe-pastel-mint: #{$color-pastel-mint};
-  --fibe-pastel-cream: #{$color-pastel-cream};
-  --fibe-pastel-peach: #{$color-pastel-peach};
-  --fibe-pastel-pink: #{$color-pastel-pink};
-  --fibe-footer: #{$color-footer};
+  --fibe-cream: #{$color-cream};
+  --fibe-faint-pink: #{$color-faint-pink};
+  --fibe-light-pink: #{$color-light-pink};
+  --fibe-lavender-blush: #{$color-lavender-blush};
+  --fibe-band-ice: #{$color-band-ice};
+  --fibe-band-peach: #{$color-band-peach};
+  --fibe-band-pink: #{$color-band-pink};
+  --fibe-navy: #{$color-navy};
+  --fibe-navy-mid: #{$color-navy-mid};
+  --fibe-navy-bright: #{$color-navy-bright};
+  --fibe-navy-tint: #{$color-navy-tint};
+  --fibe-alice: #{$color-alice};
+  --fibe-sky: #{$color-sky};
+  --fibe-light-blue: #{$color-light-blue};
+  --fibe-jet: #{$color-jet};
+  --fibe-midnight: #{$color-midnight};
+  --fibe-plain: #{$color-plain};
+  --fibe-elephant: #{$color-elephant};
+  --fibe-soft-grey: #{$color-soft-grey};
+  --fibe-sub: #{$color-sub};
+  --fibe-cement: #{$color-cement};
+  --fibe-mid-grey: #{$color-mid-grey};
+  --fibe-line: #{$color-line};
+  --fibe-line-soft: #{$color-line-soft};
   --fibe-ink: #{$color-ink};
   --fibe-white: #{$color-white};
   --fibe-slate: #{$color-slate};
   --fibe-muted: #{$color-muted};
-  --fibe-line: #{$color-line};
   --fibe-bg: #{$color-bg};
   --fibe-bg-alt: #{$color-bg-alt};
+  --fibe-footer: #{$color-footer};
   --fibe-up: #{$color-up};
   --fibe-down: #{$color-down};
   --fibe-warn: #{$color-warn};
   --fibe-warn-bg: #{$color-warn-bg};
   --fibe-font: #{$font-sans};
+
+  // Signature fibe.in gradients (exact stops from the live site).
   --fibe-gradient: linear-gradient(135deg, #{$color-primary} 0%, #{$color-primary-light} 100%);
-  --fibe-gradient-deep: linear-gradient(135deg, #{$color-primary-deep} 0%, #{$color-primary-deep-2} 100%);
-  --fibe-shadow-sm: 0 1px 3px rgba(16, 24, 32, 0.08);
-  --fibe-shadow-md: 0 8px 24px rgba(16, 24, 32, 0.1);
-  --fibe-shadow-lg: 0 16px 48px rgba(16, 24, 32, 0.16);
+  --fibe-gradient-deep: linear-gradient(
+    120deg,
+    #{$color-primary-deep} 0%,
+    #{$color-primary-deep-2} 100%
+  );
+  --fibe-gradient-band: linear-gradient(
+    90deg,
+    #{$color-band-ice} 0%,
+    #{$color-band-peach} 52%,
+    #{$color-band-pink} 100%
+  );
+  --fibe-gradient-hero: linear-gradient(
+    to top,
+    #{$color-hero-wash-a} 0%,
+    #{$color-hero-wash-b} 100%
+  );
+
+  --fibe-shadow-sm: 0 1px 3px rgba(31, 31, 31, 0.08);
+  --fibe-shadow-md: 0 8px 24px rgba(31, 31, 31, 0.1);
+  --fibe-shadow-lg: 0 16px 48px rgba(31, 31, 31, 0.16);
   --fibe-radius: 14px;
-  --fibe-radius-sm: 10px;
+  --fibe-radius-sm: 8px; // fibe rounded-lg (CTA buttons, inputs)
 }
