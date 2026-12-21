@@ -1,10 +1,11 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
-export type BadgeTone = 'violet' | 'green' | 'amber' | 'red' | 'neutral' | 'deep';
+export type BadgeTone = 'teal' | 'violet' | 'green' | 'amber' | 'red' | 'neutral' | 'deep';
 
 /**
  * Pill badge. Tone classes come from the app global stylesheet
  * (.badge, .badge--green, .badge--amber, ... in the fibe.in theme).
+ * 'teal' is the brand default; 'violet' remains a legacy alias for it.
  */
 @Component({
   selector: 'shared-ui-badge',
@@ -23,5 +24,5 @@ export type BadgeTone = 'violet' | 'green' | 'amber' | 'red' | 'neutral' | 'deep
   `,
 })
 export class BadgeComponent {
-  readonly tone = input<BadgeTone>('violet');
+  readonly tone = input<BadgeTone>('teal');
 }
