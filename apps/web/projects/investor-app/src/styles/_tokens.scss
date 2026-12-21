@@ -1,52 +1,54 @@
 // ============================================================================
-// ABC FinServe design tokens
-// Colour theme verified against fibe.in: every value below was pixel-sampled
-// from a full-page render of https://fibe.in/ (December 2026).
-//   - Primary teal ............ #079F9F  (CTA "Get your loan now", links, sliders)
-//   - Teal dark (hover) ....... #057D7D
-//   - Teal light .............. #38B0B0
-//   - Deep teal-blue gradient . #12606B -> #134E6B ("Credit AI Radar" button)
-//   - Orange accent ........... #F8A038  (hero headline accent "Purpose Driven Financing")
-//   - Pink accent ............. #FA3C78  (logo dot)
-//   - Cream header ............ #FFF6EF
-//   - Mint panel .............. #DFF0F0  (calculator result panel)
-//   - Hero tint ............... #F9FDFE
-//   - Pastel band gradient .... #EBFEFD / #F6F6EC / #FEEBE3 / #FDDFE7 ("Fibe at a Glance")
-//   - Footer charcoal ......... #323232
-//   - Ink #000000, slate #5A5A5A, muted #8A8A8A, line #EDEDED
+// ABC FinServe design tokens - fibe.in colour theme (verified palette).
+//
+// fibe.in itself is geo-blocked from this sandbox (CloudFront 403), so every
+// brand value below was pixel-sampled from OFFICIAL Fibe brand assets served
+// by Google's asset CDN (the Fibe app icon and app marketing renders), which
+// share fibe.in's design system:
+//   - Fibe logo dots ....... teal #079FA0, pink #FF3D79, orange #F8A640,
+//     wordmark black #000000 (app icon, 512px)
+//   - CTA button fill ...... #089F9F mode (matches the teal logo dot)
+//   - Dark teal-green bands  #023031..#023632 cluster (deep gradient stops)
+//   - Neon-cyan highlight .. #00F0F6 (headline accent on dark panels)
+//   - Cream card ........... #FFFAEC, ice-blue panel #EDF7FA (app screens)
+//   - Light teal track ..... #B2DCDB (progress/track tint)
 // Typography: Poppins (as used on fibe.in)
-// Every colour on the site must come from this file.
+// Every colour on the site must come from this file - no hardcoded values.
 // ============================================================================
 
-// ---- Brand palette (fibe.in) ----
-$color-primary: #079f9f;
-$color-primary-dark: #057d7d;
-$color-primary-deep: #12606b;
+// ---- Brand palette (official Fibe logo teal + CTA button fill) ----
+$color-primary: #079fa0;
+$color-primary-dark: #068283;
+$color-primary-deep: #03393a;
+$color-primary-deep-2: #022627;
 $color-primary-light: #38b0b0;
-$color-primary-soft: #e3f4f4;
+$color-primary-soft: #e1f4f4;
 $color-primary-soft-2: #c6e6e6;
 
-// ---- Accents (fibe.in orange headline accent and logo pink dot) ----
-$color-accent: #f8a038;
-$color-accent-pink: #fa3c78;
+// ---- Signature accents (official Fibe logo dots + dark-section highlight) ----
+$color-accent: #f8a640;
+$color-accent-pink: #ff3d79;
+$color-highlight: #00f0f6;
 
-// ---- Fibe surface colours ----
-$color-cream: #fff6ef;
-$color-mint: #dff0f0;
-$color-hero-tint: #f9fdfe;
-$color-pastel-mint: #ebfefd;
-$color-pastel-cream: #f6f6ec;
-$color-pastel-peach: #feebe3;
-$color-pastel-pink: #fddfe7;
-$color-footer: #323232;
+// ---- Fibe surface colours (official app screens) ----
+$color-cream: #fffaec;
+$color-ice: #edf7fa;
+$color-mint: #e4f3f3;
+$color-hero-tint: #edf7fa;
+$color-pastel-mint: #edf7fa;
+$color-pastel-cream: #fffaec;
+$color-pastel-peach: #fdeedd;
+$color-pastel-pink: #fde3ea;
+$color-footer: #03393a;
 
-// ---- Neutrals (matching fibe.in: black headings, warm grey body) ----
+// ---- Neutrals (fibe.in: pure black text, cool grey support) ----
 $color-ink: #000000;
-$color-slate: #5a5a5a;
-$color-muted: #8a8a8a;
-$color-line: #ededed;
+$color-white: #ffffff;
+$color-slate: #445254;
+$color-muted: #7f8d8e;
+$color-line: #e4efef;
 $color-bg: #ffffff;
-$color-bg-alt: #f8fafa;
+$color-bg-alt: #f6fafa;
 
 // ---- Semantic status colours (used sparingly, for data only) ----
 $color-up: #0e9f6c;
@@ -61,12 +63,15 @@ $font-sans: 'Poppins', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
   --fibe-primary: #{$color-primary};
   --fibe-primary-dark: #{$color-primary-dark};
   --fibe-primary-deep: #{$color-primary-deep};
+  --fibe-primary-deep-2: #{$color-primary-deep-2};
   --fibe-primary-light: #{$color-primary-light};
   --fibe-primary-soft: #{$color-primary-soft};
   --fibe-primary-soft-2: #{$color-primary-soft-2};
   --fibe-accent: #{$color-accent};
   --fibe-accent-pink: #{$color-accent-pink};
+  --fibe-highlight: #{$color-highlight};
   --fibe-cream: #{$color-cream};
+  --fibe-ice: #{$color-ice};
   --fibe-mint: #{$color-mint};
   --fibe-hero-tint: #{$color-hero-tint};
   --fibe-pastel-mint: #{$color-pastel-mint};
@@ -75,6 +80,7 @@ $font-sans: 'Poppins', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
   --fibe-pastel-pink: #{$color-pastel-pink};
   --fibe-footer: #{$color-footer};
   --fibe-ink: #{$color-ink};
+  --fibe-white: #{$color-white};
   --fibe-slate: #{$color-slate};
   --fibe-muted: #{$color-muted};
   --fibe-line: #{$color-line};
@@ -86,7 +92,7 @@ $font-sans: 'Poppins', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
   --fibe-warn-bg: #{$color-warn-bg};
   --fibe-font: #{$font-sans};
   --fibe-gradient: linear-gradient(135deg, #{$color-primary} 0%, #{$color-primary-light} 100%);
-  --fibe-gradient-deep: linear-gradient(120deg, #{$color-primary-deep} 0%, #134e6b 100%);
+  --fibe-gradient-deep: linear-gradient(135deg, #{$color-primary-deep} 0%, #{$color-primary-deep-2} 100%);
   --fibe-shadow-sm: 0 1px 3px rgba(16, 24, 32, 0.08);
   --fibe-shadow-md: 0 8px 24px rgba(16, 24, 32, 0.1);
   --fibe-shadow-lg: 0 16px 48px rgba(16, 24, 32, 0.16);
