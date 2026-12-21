@@ -23,7 +23,12 @@ export const routes: Routes = [
   },
   {
     path: 'tools',
-    title: 'SIP & Lumpsum Calculators | ABC FinServe',
+    title: 'Calculators | ABC FinServe',
+    loadComponent: () => import('./pages/tools/tools.component').then((m) => m.ToolsComponent),
+  },
+  {
+    path: 'tools/:slug',
+    title: 'Calculator | ABC FinServe',
     loadComponent: () => import('./pages/tools/tools.component').then((m) => m.ToolsComponent),
   },
   {

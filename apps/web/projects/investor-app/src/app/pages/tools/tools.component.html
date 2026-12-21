@@ -1,128 +1,157 @@
-<section class="page-head">
-  <div class="container">
-    <h1>Calculators</h1>
-    <p>
-      Plan before you invest. Model a SIP or a one-time lumpsum, then take the numbers into your
-      goal conversation.
-    </p>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <div class="tool-tabs" role="tablist">
-      <button
-        type="button"
-        class="tool-tab"
-        role="tab"
-        [class.tool-tab--active]="mode() === 'sip'"
-        [attr.aria-selected]="mode() === 'sip'"
-        (click)="setMode('sip')"
-      >
-        SIP
-      </button>
-      <button
-        type="button"
-        class="tool-tab"
-        role="tab"
-        [class.tool-tab--active]="mode() === 'lumpsum'"
-        [attr.aria-selected]="mode() === 'lumpsum'"
-        (click)="setMode('lumpsum')"
-      >
-        Lumpsum
-      </button>
+@if (active(); as def) {
+  <section class="page-head">
+    <div class="container">
+      <a class="calc-back" routerLink="/tools">All calculators</a>
+      <h1>{{ def.name }}</h1>
+      <p>{{ def.tagline }}</p>
     </div>
+  </section>
 
-    <div class="calc-grid">
-      <div class="card card--pad">
-        <div class="range-row">
-          <div class="range-row__head">
-            <span class="label">{{ mode() === 'sip' ? 'Monthly investment' : 'One-time investment' }}</span>
-            <span class="range-row__value">{{ fmt.inr(amount()) }}</span>
-          </div>
-          <input
-            class="range"
-            type="range"
-            [min]="bounds().min"
-            [max]="bounds().max"
-            [step]="bounds().step"
-            [value]="amount()"
-            (input)="onAmount($event)"
-            aria-label="Investment amount"
-          />
-        </div>
-        <div class="range-row">
-          <div class="range-row__head">
-            <span class="label">Investment period</span>
-            <span class="range-row__value">{{ years() }} {{ years() === 1 ? 'year' : 'years' }}</span>
-          </div>
-          <input
-            class="range"
-            type="range"
-            min="1"
-            max="30"
-            step="1"
-            [value]="years()"
-            (input)="onYears($event)"
-            aria-label="Investment period in years"
-          />
-        </div>
-        <div class="range-row">
-          <div class="range-row__head">
-            <span class="label">Expected return</span>
-            <span class="range-row__value">{{ rate() }}% p.a.</span>
-          </div>
-          <input
-            class="range"
-            type="range"
-            min="6"
-            max="18"
-            step="0.5"
-            [value]="rate()"
-            (input)="onRate($event)"
-            aria-label="Expected annual return"
-          />
-        </div>
-        <p class="disclaimer">
-          Illustration at a constant assumed return. Mutual fund returns are market-linked and not
-          guaranteed.
-        </p>
-      </div>
-
-      <div>
-        <div class="result-cards">
-          <div class="result-card">
-            <div class="result-card__value">{{ fmt.inr(result().invested) }}</div>
-            <div class="result-card__label">{{ mode() === 'sip' ? 'Total invested' : 'Principal' }}</div>
-          </div>
-          <div class="result-card">
-            <div class="result-card__value">{{ fmt.inr(result().gain) }}</div>
-            <div class="result-card__label">Estimated gains</div>
-          </div>
-          <div class="result-card result-card--accent">
-            <div class="result-card__value">{{ fmt.inr(result().total) }}</div>
-            <div class="result-card__label">Projected value</div>
-          </div>
-        </div>
-
+  <section class="section">
+    <div class="container">
+      <div class="calc-grid">
         <div class="card card--pad">
-          <div class="viz">
-            <div class="viz__row">
-              <span class="small muted">Invested {{ investedShare() }}%</span>
-              <div class="viz__bar-track">
-                <div class="viz__bar viz__bar--invested" [style.width.%]="investedShare()"></div>
+          @for (field of def.inputs; track field.key) {
+            <div class="range-row">
+              <div class="range-row__head">
+                <span class="label">{{ field.label }}</span>
+                <span class="range-row__value">
+                  @if (field.options) {
+                    {{ optionLabel(field, values()[field.key]) }}
+                  } @else {
+                    {{ fieldDisplay(field, values()[field.key]) }}
+                  }
+                </span>
               </div>
+              @if (field.options) {
+                <select
+                  class="select"
+                  [value]="values()[field.key]"
+                  (change)="onField(field.key, $event)"
+                  [attr.aria-label]="field.label"
+                >
+                  @for (option of field.options; track option.value) {
+                    <option [value]="option.value" [selected]="values()[field.key] === option.value">
+                      {{ option.label }}
+                    </option>
+                  }
+                </select>
+              } @else {
+                <input
+                  class="range"
+                  type="range"
+                  [min]="field.min"
+                  [max]="field.max"
+                  [step]="field.step"
+                  [value]="values()[field.key]"
+                  (input)="onField(field.key, $event)"
+                  [attr.aria-label]="field.label"
+                />
+              }
             </div>
-            <div class="viz__row">
-              <span class="small muted">Growth {{ gainShare() }}%</span>
-              <div class="viz__bar-track">
-                <div class="viz__bar viz__bar--gain" [style.width.%]="gainShare()"></div>
+          }
+          <p class="disclaimer">
+            Illustration at assumed constant rates. Mutual fund returns are market-linked and not
+            guaranteed; tax rules change with Finance Acts — confirm with your advisor before acting.
+          </p>
+        </div>
+
+        <div>
+          <div class="result-cards result-cards--auto">
+            @for (result of results(); track result.label) {
+              <div class="result-card" [class.result-card--accent]="result.emphasis === 'accent'">
+                <div class="result-card__value">{{ fmtResult(result) }}</div>
+                <div class="result-card__label">{{ result.label }}</div>
               </div>
-            </div>
+            }
           </div>
-          <a class="btn btn--primary" routerLink="/funds">Pick funds for this plan</a>
+
+          @if (insight(); as text) {
+            <div class="card card--pad calc-insight-card">
+              <h3>What this means</h3>
+              <p class="calc-insight">{{ text }}</p>
+            </div>
+          }
+
+          <div class="calc-nav">
+            @if (prev(); as previous) {
+              <a class="btn btn--ghost btn--sm" [routerLink]="['/tools', previous.slug]">
+                &larr; {{ previous.name }}
+              </a>
+            }
+            @if (next(); as following) {
+              <a class="btn btn--ghost btn--sm" [routerLink]="['/tools', following.slug]">
+                {{ following.name }} &rarr;
+              </a>
+            }
+          </div>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+} @else {
+  <section class="page-head">
+    <div class="container">
+      <h1>Calculators</h1>
+      <p>
+        {{ totalCount }} practical calculators covering the whole journey: starting a SIP, sizing
+        goals, measuring returns, saving tax, protecting the plan, managing loans and planning
+        withdrawals — plus the distributor's own numbers.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="calc-toolbar">
+        <input
+          class="input calc-toolbar__search"
+          type="search"
+          placeholder="Search calculators: sip, tax, emi, retirement, swp..."
+          [value]="query()"
+          (input)="onQuery($event)"
+          aria-label="Search calculators"
+        />
+      </div>
+
+      <div class="chips calc-chips">
+        <button type="button" class="chip" [class.chip--active]="cat() === 'all'" (click)="setCat('all')">
+          All ({{ totalCount }})
+        </button>
+        @for (category of categories; track category.id) {
+          <button
+            type="button"
+            class="chip"
+            [class.chip--active]="cat() === category.id"
+            (click)="setCat(category.id)"
+          >
+            {{ category.name }}
+          </button>
+        }
+      </div>
+
+      @for (group of visibleGroups(); track group.category.id) {
+        <div class="calc-group">
+          <div class="calc-group__head">
+            <h2>{{ group.category.name }}</h2>
+            <p>{{ group.category.blurb }}</p>
+          </div>
+          <div class="calc-card-grid">
+            @for (calc of group.items; track calc.slug) {
+              <a class="product-card" [routerLink]="['/tools', calc.slug]">
+                <span class="badge">{{ group.category.name }}</span>
+                <span class="product-card__title">{{ calc.name }}</span>
+                <span class="product-card__text">{{ calc.tagline }}</span>
+                <span class="product-card__link">Open calculator &rarr;</span>
+              </a>
+            }
+          </div>
+        </div>
+      }
+
+      @if (visibleGroups().length === 0) {
+        <div class="empty-state">No calculators match "{{ query() }}". Try sip, tax, emi or retirement.</div>
+      }
+    </div>
+  </section>
+}
