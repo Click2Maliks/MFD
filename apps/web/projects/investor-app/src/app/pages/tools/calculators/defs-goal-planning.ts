@@ -83,7 +83,9 @@ export const GOAL_PLANNING_CALCULATORS: CalcDef[] = [
       { key: 'monthlySip', label: 'Current monthly SIP', min: 0, max: 200000, step: 1000, default: 25000, prefix: '\u20B9' },
     ],
     compute: (values) => {
-      const fire = (val(values, 'annualExpense') * 100) / val(values, 'withdrawalRate');
+      const rate = val(values, 'withdrawalRate');
+      // Guard the divide-by-zero so degenerate inputs stay finite, not NaN.
+      const fire = rate > 0 ? (val(values, 'annualExpense') * 100) / rate : 0;
       const i = val(values, 'expectedReturn') / 100 / 12;
       let corpus = val(values, 'currentCorpus');
       let months = 0;
@@ -100,6 +102,9 @@ export const GOAL_PLANNING_CALCULATORS: CalcDef[] = [
     },
     insight: (values) => {
       const rate = val(values, 'withdrawalRate');
+      if (rate <= 0) {
+        return 'A 0% withdrawal rate is not a plan — pick 3-4% so the corpus funds expenses without ever depleting.';
+      }
       return (
         `A ${rate}% withdrawal rate means your investments must be about ` +
         `${(100 / rate).toFixed(0)}x annual spending. Lower the rate or trim expenses and the ` +
