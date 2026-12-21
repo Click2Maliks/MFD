@@ -89,6 +89,29 @@
   </div>
 </section>
 
+<section class="section section--tint">
+  <div class="container">
+    <shared-ui-section-title
+      eyebrow="Goal planning"
+      heading="Start with a goal, not a fund"
+      description="Nine goals people actually plan for. Each tile opens its own calculator - price the goal, see the monthly SIP it needs, then fund it from &#8377;500."
+    />
+    <div class="goal-grid">
+      @for (goal of goals; track goal.slug) {
+        <a class="goal-card goal-card--{{ goal.tone }}" [routerLink]="['/tools', goal.slug]">
+          <span class="goal-card__icon" aria-hidden="true">{{ goal.icon }}</span>
+          <h3 class="goal-card__name">{{ goal.name }}</h3>
+          <p class="goal-card__text">{{ goal.blurb }}</p>
+          <span class="goal-card__cta">Price this goal &rarr;</span>
+        </a>
+      }
+    </div>
+    <div class="center mt-lg">
+      <a class="btn btn--primary btn--lg" routerLink="/tools">Browse all 44 calculators</a>
+    </div>
+  </div>
+</section>
+
 <section class="section">
   <div class="container">
     <shared-ui-section-title
