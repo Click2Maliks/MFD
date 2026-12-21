@@ -1449,7 +1449,8 @@ svg {
 
   .btn,
   .product-card,
-  .fund-card {
+  .fund-card,
+  .goal-card {
     transition: none;
   }
 }
@@ -1552,5 +1553,130 @@ svg {
 
   .calc-nav .btn {
     width: 100%;
+  }
+}
+
+// ---- Goal teasers (home page: fibe pastel tiles -> /tools/:slug) ----
+// Each tile deep-links into a Goal Planning calculator so a visitor prices
+// the goal before picking funds. Tones below pair fibe pastel surfaces with
+// matching deep text colours - every value comes from _tokens.scss.
+.goal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.goal-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 26px;
+  background: var(--fibe-bg);
+  border: 1px solid var(--fibe-line);
+  border-radius: var(--fibe-radius);
+  box-shadow: var(--fibe-shadow-sm);
+  color: var(--fibe-plain);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.goal-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--fibe-shadow-md);
+  border-color: var(--fibe-primary-soft-2);
+  color: var(--fibe-plain);
+}
+
+.goal-card__icon {
+  width: 52px;
+  height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: var(--fibe-primary-tint);
+  color: var(--fibe-primary-dark);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+
+.goal-card__name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--fibe-ink);
+}
+
+.goal-card__text {
+  color: var(--fibe-sub);
+  font-size: 0.9rem;
+  flex: 1;
+  margin: 0;
+}
+
+.goal-card__cta {
+  color: var(--fibe-primary);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.goal-card:hover .goal-card__cta {
+  color: var(--fibe-primary-dark);
+}
+
+// White cards sit on the signature pastel band; soften their borders to match.
+.section--tint .goal-card {
+  border-color: var(--fibe-primary-tint);
+}
+
+// Per-goal pastel chips (fibe surfaces x deep text, token pairs only).
+.goal-card--mint .goal-card__icon {
+  background: var(--fibe-mint);
+  color: var(--fibe-primary-dark);
+}
+
+.goal-card--ice .goal-card__icon {
+  background: var(--fibe-secondary);
+  color: var(--fibe-primary-dark);
+}
+
+.goal-card--latte .goal-card__icon {
+  background: var(--fibe-cream);
+  color: var(--fibe-warn);
+}
+
+.goal-card--peach .goal-card__icon {
+  background: var(--fibe-band-peach);
+  color: var(--fibe-warn);
+}
+
+.goal-card--blush .goal-card__icon {
+  background: var(--fibe-lavender-blush);
+  color: var(--fibe-accent-pink-deep);
+}
+
+.goal-card--rose .goal-card__icon {
+  background: var(--fibe-light-pink);
+  color: var(--fibe-accent-pink);
+}
+
+.goal-card--sky .goal-card__icon {
+  background: var(--fibe-alice);
+  color: var(--fibe-navy-mid);
+}
+
+@media (max-width: 880px) {
+  .goal-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .goal-grid {
+    grid-template-columns: 1fr;
   }
 }
