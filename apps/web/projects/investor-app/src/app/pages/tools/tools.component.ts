@@ -100,6 +100,11 @@ export class ToolsComponent {
     this.cat.set(id);
   }
 
+  /** Number of calculators in a category — shown on the chips and group headings. */
+  protected countFor(id: string): number {
+    return ALL_CALCULATORS.filter((c) => c.category.id === id).length;
+  }
+
   protected onField(key: string, event: Event): void {
     const parsed = Number((event.target as HTMLInputElement).value);
     this.values.update((v) => ({ ...v, [key]: Number.isFinite(parsed) ? parsed : 0 }));
