@@ -35,7 +35,18 @@ export class ToolsComponent {
 
   /** URL query params; deep links (the home-page hero product) can prefill inputs. */
   protected readonly queryParams = toSignal(
-    this.route.queryParamMap.pipe(map((q) => q.params as Record<string, string>)),
+    this.route.queryParamMap.pipe(
+      map((q) => {
+        const params: Record<string, string> = {};
+        for (const key of q.keys) {
+          const value = q.get(key);
+          if (value !== null) {
+            params[key] = value;
+          }
+        }
+        return params;
+      }),
+    ),
     { initialValue: {} as Record<string, string> },
   );
 
