@@ -33,6 +33,12 @@ export class ToolsComponent {
     initialValue: null as string | null,
   });
 
+  /** URL query params; deep links (the home-page hero product) can prefill inputs. */
+  protected readonly queryParams = toSignal(
+    this.route.queryParamMap.pipe(map((q) => q.params as Record<string, string>)),
+    { initialValue: {} as Record<string, string> },
+  );
+
   protected readonly active = computed<CalcDef | null>(() => {
     const s = this.slug();
     return s ? (CALCULATOR_BY_SLUG[s] ?? null) : null;
@@ -77,14 +83,16 @@ export class ToolsComponent {
 
   constructor() {
     // Reset the input map, page title and scroll position whenever the active
-    // calculator changes (including arriving from the hub listing).
+    // calculator changes (including arriving from the hub listing). Query
+    // params participate too, so deep links re-prefill when they change.
     effect(() => {
       const def = this.active();
+      const params = this.queryParams();
       this.title.setTitle(def ? `${def.name} | ABC FinServe` : 'Calculators | ABC FinServe');
       if (def) {
         const values: Record<string, number> = {};
         for (const field of def.inputs) {
-          values[field.key] = field.default;
+          values[field.key] = this.initialValue(field, params);
         }
         this.values.set(values);
         window.scrollTo({ top: 0 });
@@ -140,6 +148,27 @@ export class ToolsComponent {
       default:
         return formatInr(value);
     }
+  }
+
+  /**
+   * A field's starting value: its default, overridden by a matching query
+   * param (the home-page hero product links
+   * /tools/sip-calculator?amount=300&years=20&rate=12). Out-of-range values
+   * are clamped to the slider bounds and snapped to the step grid so the
+   * runner always renders a valid position.
+   */
+  private initialValue(field: CalcField, params: Record<string, string>): number {
+    const raw = params[field.key];
+    if (raw === undefined || raw === '') {
+      return field.default;
+    }
+    const parsed = Number(raw);
+    if (!Number.isFinite(parsed)) {
+      return field.default;
+    }
+    const clamped = Math.min(field.max, Math.max(field.min, parsed));
+    const snapped = field.min + Math.round((clamped - field.min) / field.step) * field.step;
+    return Number(snapped.toFixed(2));
   }
 
   private neighbour(offset: number): CalcDef | null {

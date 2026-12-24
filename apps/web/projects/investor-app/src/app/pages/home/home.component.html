@@ -4,7 +4,7 @@
       <span class="hero__eyebrow">Mutual fund distributor &middot; AMFI registered</span>
       <h1 class="hero__title">Mutual funds, made <em>simple</em>.</h1>
       <p class="hero__lead">
-        Goal-based plans, research-backed fund lists and SIPs from &#8377;500 a month - all in one
+        Goal-based plans, research-backed fund lists and SIPs from &#8377;10 a day - all in one
         dashboard, at zero extra cost to you.
       </p>
       <div class="hero__actions">
@@ -15,6 +15,25 @@
     </div>
 
     <div class="hero__panel">
+      <a
+        class="hero-product"
+        [routerLink]="['/tools', 'sip-calculator']"
+        [queryParams]="{ amount: 300, years: 20, rate: 12 }"
+      >
+        <span class="hero-product__tag">New</span>
+        <h3 class="hero-product__title">The &#8377;10 a day SIP</h3>
+        <p class="hero-product__text">
+          Skip one samosa a day, invest it instead. &#8377;10 daily is &#8377;300 a month - and
+          time does the rest.
+        </p>
+        <div class="hero-product__stat">
+          <strong>{{ fmt.inr(tenADay.total) }}</strong>
+          <span>
+            &#8377;10/day for 20 yrs at 12% p.a. &middot; from {{ fmt.inr(tenADay.invested) }} invested
+          </span>
+        </div>
+        <span class="hero-product__cta">See what it grows into &rarr;</span>
+      </a>
       <div class="hero__panel-title">Why investors choose ABC FinServe</div>
       <div class="hero__chips">
         <div class="hero__chip">
@@ -23,7 +42,7 @@
         </div>
         <div class="hero__chip">
           <span>Minimum SIP to get started</span>
-          <strong>&#8377;500</strong>
+          <strong>&#8377;300</strong>
         </div>
         <div class="hero__chip">
           <span>AMCs on one platform</span>
@@ -57,9 +76,9 @@
         <h3 class="product-card__title">Start a SIP</h3>
         <p class="product-card__text">
           Automate investing every month with UPI or netbanking auto-pay, starting at
-          &#8377;500.
+          &#8377;10 a day.
         </p>
-        <a class="product-card__link" routerLink="/tools">Calculate a SIP &rarr;</a>
+        <a class="product-card__link" [routerLink]="['/tools', 'sip-calculator']">Calculate a SIP &rarr;</a>
       </div>
       <div class="product-card">
         <span class="product-card__icon">LS</span>
@@ -94,7 +113,7 @@
     <shared-ui-section-title
       eyebrow="Goal planning"
       heading="Start with a goal, not a fund"
-      description="Nine goals people actually plan for. Each tile opens its own calculator - price the goal, see the monthly SIP it needs, then fund it from &#8377;500."
+      description="Nine goals people actually plan for. Each tile opens its own calculator - price the goal, see the monthly SIP it needs, then fund it from &#8377;10 a day."
     />
     <div class="goal-grid">
       @for (goal of goals; track goal.slug) {
@@ -146,9 +165,9 @@
           <input
             class="range"
             type="range"
-            min="500"
+            min="300"
             max="100000"
-            step="500"
+            step="100"
             [value]="amount()"
             (input)="onAmount($event)"
             aria-label="Monthly investment"
@@ -347,7 +366,7 @@
     <div class="cta-band">
       <h2 class="cta-band__title">Ready to start investing in minutes?</h2>
       <p class="cta-band__text">
-        KYC takes minutes, SIPs start at &#8377;500, and a human is always one message away.
+        KYC takes minutes, SIPs start at &#8377;10 a day, and a human is always one message away.
       </p>
       <div class="cta-band__actions">
         <a class="btn btn--light btn--lg" routerLink="/signin">Get started</a>

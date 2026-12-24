@@ -9,7 +9,7 @@ export const START_INVESTING_CALCULATORS: CalcDef[] = [
     category: CALC_START,
     tagline: 'Project a monthly SIP to its future value at an assumed return.',
     inputs: [
-      { key: 'amount', label: 'Monthly investment', min: 500, max: 100000, step: 500, default: 10000, prefix: '\u20B9' },
+      { key: 'amount', label: 'Monthly investment', min: 100, max: 100000, step: 100, default: 10000, prefix: '\u20B9' },
       { key: 'years', label: 'Investment period', min: 1, max: 35, step: 1, default: 15, suffix: 'yrs' },
       { key: 'rate', label: 'Expected return', min: 6, max: 18, step: 0.5, default: 12, suffix: '% p.a.' },
     ],

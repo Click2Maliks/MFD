@@ -16,9 +16,9 @@ interface GoalTeaser {
 }
 
 /**
- * Marketing landing page: hero, trust stats, product cards, goal grid,
- * curated fund spotlight, interactive SIP teaser, differentiators, process
- * and social proof.
+ * Marketing landing page: hero with the Rs-10-a-day SIP spotlight, trust
+ * stats, product cards, goal grid, curated fund spotlight, interactive SIP
+ * teaser, differentiators, process and social proof.
  */
 @Component({
   selector: 'investor-home',
@@ -108,6 +108,13 @@ export class HomeComponent {
       tone: 'sky',
     },
   ];
+
+  // Hero product: the Rs-10-a-day SIP spotlight inside the hero panel. The
+  // whole card links to /tools/sip-calculator with amount=300&years=20&rate=12
+  // query params, and the projection below comes from the same engine the
+  // tools page runs, so the card can never drift from what the calculator
+  // shows for those inputs. Rs10 a day is Rs300 a month.
+  protected readonly tenADay = sipFutureValue(300, 12, 20);
 
   // SIP teaser state.
   protected readonly amount = signal(10_000);
